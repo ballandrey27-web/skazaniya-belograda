@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Кот-Баюн: Сказания Белограда</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="leftCol">
+    <div class="panel" id="heroPanel">
+      <div class="heroHead">
+        <b id="heroName">Кот-Баюн</b>
+        <span id="zoneBadge">Белоград</span>
+      </div>
+      <div id="zoneHint"></div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="bottomHud">
+    <div class="bar"><i id="hpFill"></i><span id="hpText"></span></div>
+    <div class="hudStats">
+      <span title="Самоцветы-обереги">◆ <b id="score">0</b></span>
+      <span id="meatHud" class="hidden" title="Сырое мясо">🥩 <b id="meatCount">0</b></span>
+      <span id="time">0:00</span>
+    </div>
+  </div>
+
+  <div class="panel" id="topRight">
+    <button id="hudBtn" class="off" title="Полоса жизни (P)">❤</button>
+    <button id="journalBtn" title="Летопись (J)">📖</button>
+    <button id="openShop" class="hidden" title="Алтарь улучшений">✦</button>
+    <button id="mute" title="Звук">♪</button>
+  </div>
+
+  <div id="minimapWrap" class="panel">
+    <span id="miniZone">Белоград</span>
+    <canvas id="minimap" width="180" height="180"></canvas>
+  </div>
+
+  <div id="toast" class="panel hidden"></div>
+
+  <div id="danger" class="hidden"><b>РЫВОК!</b><span>SHIFT / ⚡</span></div>
+
+  <div id="zoneSplash" class="hidden">
+    <b id="splashTitle"></b>
+    <span id="splashSub"></span>
+  </div>
+
+  <div id="bubble" class="panel hidden"><b id="bubbleName"></b><p id="bubbleText"></p></div>
+
+  <div id="dialogBox" class="panel hidden">
+    <div class="dlgHead"><b id="dlgName"></b><small id="dlgRole"></small></div>
+    <p id="dlgText"></p>
+    <div id="dlgChoices"></div>
+  </div>
+
+  <div id="actions">
+    <button id="attackBtn" class="btn round sub" title="Ближайший враг">⚔</button>
+    <button id="dashBtn" class="btn round dash" title="Рывок / Уклонение (Shift / ПКМ)"><span>⚡</span><i id="dashCd"></i></button>
+    <button id="jumpBtn" class="btn round jump" title="Прыжок (Пробел)"><span>⤒</span><i id="jumpCd"></i></button>
+    <button id="ability" class="btn round" title="Мурлыканье-Сон (Q)"><span id="abilityKey">Q</span><i id="abilityCd"></i></button>
+  </div>
+</div>
+
+<div id="introModal" class="screen hidden">
+  <div class="modal panel intro">
+    <h2 id="introTitle">Летопись Белограда</h2>
+    <div id="introText"></div>
+    <button id="introGo" class="btn big">В ПУТЬ!</button>
+  </div>
+</div>
+
+<div id="shop" class="screen hidden">
+  <div class="modal panel">
+    <h2>Алтарь Белограда</h2>
+    <p class="shopGems">Самоцветы-обереги: <b id="shopGems">0</b> ◆</p>
+    <div id="shopList"></div>
+    <div class="shopBtns">
+      <button id="shopEnter" class="btn">К КАМНЮ →</button>
+      <button id="shopClose" class="btn ghost">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+</div>
+
+<div id="journal" class="screen hidden">
+  <div class="modal panel journal">
+    <div class="jHead">
+      <h2>Летопись Белограда</h2>
+      <button id="journalClose" class="btn ghost">✕</button>
+    </div>
+    <div id="jTabs" class="jTabs">
+      <button data-tab="story">Сказание</button>
+      <button data-tab="home">Первым в дом</button>
+      <button data-tab="quests">Заказы</button>
+      <button data-tab="fates">Судьбы</button>
+      <button data-tab="bestiary">Бестиарий</button>
+      <button data-tab="lore">Летопись</button>
+      <button data-tab="help">Управление</button>
+    </div>
+    <div id="jBody" class="jBody"></div>
+  </div>
+</div>
+
+<div id="title" class="screen">
+  <h1 class="logo">КОТ-БАЮН</h1>
+  <p class="tag">Сказания Белограда • Глава 1: Солнечная Явь • Глава 2: Первым в дом</p>
+  <div id="heroSelect"></div>
+  <div id="loadbar"><i id="loadFill"></i></div>
+  <button id="play" class="btn big hidden">ИГРАТЬ</button>
+  <button id="playStory" class="btn big ghost hidden">ПЕРВЫМ В ДОМ</button>
+  <button id="reset" class="btn ghost small hidden">НАЧАТЬ ЗАНОВО</button>
+  <p class="how">Мышь / палец — идти, говорить и бить &nbsp;•&nbsp; WASD / стрелки — бег &nbsp;•&nbsp; Shift / ПКМ / ⚡ — рывок &nbsp;•&nbsp; Пробел / ⤒ — прыжок &nbsp;•&nbsp; Q — «Мурлыканье-Сон» &nbsp;•&nbsp; P — полоса жизни</p>
+</div>
+
+<div id="end" class="screen hidden">
+  <h1 id="endTitle" class="logo"></h1>
+  <p id="endText" class="tag"></p>
+  <div class="shopBtns">
+    <button id="toHub" class="btn big">В БЕЛОГРАД</button>
+    <button id="again" class="btn big ghost">СРАЗУ В БОЙ</button>
+  </div>
+</div>
+
+<div id="errBanner" class="hidden"></div>
+
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/jsm/" } }</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

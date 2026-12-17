@@ -1,0 +1,37 @@
+# Рабочие и тяжёлые папки — не для репозитория игры
+_backups/
+_incoming/
+персы/
+pervym-v-dom/
+templates/
+*.zip
+*.log
+
+# Методички и заметки для разработки (не часть игры)
+game-maker*.md
+Гайд — как работает скилл.md
+
+# В _tools храним только нужные скрипты (нарезка листов, портреты, проверки)
+_tools/*
+!_tools/analyze_sheets.py
+!_tools/apply_meta.py
+!_tools/check_home_story.mjs
+!_tools/check_npc_atlases.mjs
+!_tools/check_quests.mjs
+!_tools/clean_world_bg.py
+!_tools/cut_bosses.py
+!_tools/cut_enemies.py
+!_tools/cut_enemies_new.py
+!_tools/cut_new_assets.py
+!_tools/cut_npc_more.py
+!_tools/cut_npcs.py
+!_tools/cut_terrain_dolmens.py
+!_tools/cut_terrain_rocks.py
+!_tools/fix_animals.py
+!_tools/fix_bench_shadow.py
+!_tools/fix_cart_white.py
+!_tools/make_bestiary_portraits.py
+!_tools/make_cat_atlas.py
+!_tools/make_elder_atlas.py
+!_tools/make_home_atlases.py
+!_tools/make_npc_atlas.py

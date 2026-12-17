@@ -1,0 +1,166 @@
+/* Интерфейс поверх игры. Кнопки под палец от 44px и больше, читается на ПК и телефоне. */
+:root { --ink: #fff7e0; --dark: rgba(24, 20, 14, 0.82); --gold: #ffd35a; --font: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #141c13; color: var(--ink);
+  font-family: var(--font); user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+.panel { position: fixed; background: var(--dark); border: 2px solid rgba(255, 211, 90, 0.52); border-radius: 12px; padding: 6px 10px; backdrop-filter: blur(4px); }
+.leftCol { position: fixed; left: max(8px, env(safe-area-inset-left)); top: 8px; display: flex; flex-direction: column; gap: 6px; width: min(252px, 44vw); pointer-events: none; }
+.leftCol .panel { position: static; width: 100%; }
+.heroHead { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; font-size: 12.5px; }
+.heroHead b { color: var(--gold); }
+.heroHead span { font-size: 10.5px; opacity: 0.9; }
+#zoneHint { margin-top: 3px; font-size: 11px; line-height: 1.35; color: #d8f2c8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Нижняя панель: здоровье и добыча. Компактная, скрывается по P. */
+#bottomHud { left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 3px 8px; width: min(240px, calc(100vw - 520px)); min-width: 180px; }
+#bottomHud .bar { flex: 1; min-width: 96px; }
+.hudStats { display: flex; align-items: center; gap: 7px; font-size: 12px; white-space: nowrap; }
+.hudStats b { color: var(--gold); }
+
+#topRight { right: max(8px, env(safe-area-inset-right)); top: 8px; display: flex; gap: 5px; align-items: center; font-size: 14px; padding: 4px 6px; }
+#topRight button { width: 32px; height: 32px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, 0.14); color: var(--ink); font-size: 15px; cursor: pointer; }
+#topRight button.off { opacity: 0.4; text-decoration: line-through; }
+
+.bar { position: relative; height: 14px; background: rgba(0, 0, 0, 0.5); border-radius: 6px; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(#ff6a55, #c62a1d); transition: width 0.15s; }
+.bar span { position: absolute; inset: 0; text-align: center; font-size: 10px; line-height: 14px; text-shadow: 0 1px 2px #000; }
+
+#bubble { left: 50%; bottom: 84px; transform: translateX(-50%); max-width: min(540px, 90vw); text-align: center; pointer-events: none; padding: 6px 12px; }
+#bubble b { color: var(--gold); font-size: 12.5px; }
+#bubble p { font-size: 15px; margin-top: 2px; }
+
+#dialogBox { left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(540px, 92vw); padding: 10px 13px; z-index: 20; }
+.dlgHead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.dlgHead b { color: var(--gold); font-size: 15px; }
+.dlgHead small { color: #bfe8b5; font-size: 10.5px; }
+#dlgText { font-size: 13.5px; line-height: 1.4; margin-bottom: 8px; white-space: pre-line; }
+#dlgChoices { display: flex; flex-wrap: wrap; gap: 6px; }
+#dlgChoices .btn { font-size: 12.5px; padding: 8px 11px; min-height: 36px; }
+
+#actions { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); display: flex; gap: 7px; align-items: center; }
+.btn { border: 0; border-radius: 12px; background: linear-gradient(#ffd35a, #e08a1c); color: #3a2204; font: bold 17px var(--font); cursor: pointer; box-shadow: 0 4px 0 #7a4a0c; padding: 12px 22px; min-height: 44px; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a4a0c; }
+.btn.ghost { background: rgba(255, 255, 255, 0.16); color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 211, 90, 0.4); }
+.btn.big { padding: 15px 38px; font-size: 22px; }
+#playStory { background: linear-gradient(#bfe8d8, #5aa88a); color: #0b261c; box-shadow: 0 4px 0 #2c5e48; }
+#playStory:active { box-shadow: 0 1px 0 #2c5e48; }
+.btn.small { padding: 8px 16px; font-size: 13px; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); opacity: 0.85; }
+.btn.round { position: relative; width: 50px; height: 50px; border-radius: 50%; font-size: 19px; padding: 0; overflow: hidden; }
+.btn.round.sub { width: 42px; height: 42px; background: linear-gradient(#f5e6c8, #cbb288); font-size: 17px; }
+.btn.round.dash { width: 46px; height: 46px; background: linear-gradient(#99ecff, #32a8d8); color: #092635; font-size: 19px; box-shadow: 0 4px 0 #155875; }
+.btn.round.jump { width: 42px; height: 42px; background: linear-gradient(#d6ff9c, #6fbe3c); color: #17310a; font-size: 20px; box-shadow: 0 4px 0 #2f6a17; }
+.btn.round i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(0, 0, 0, 0.55); pointer-events: none; }
+
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(rgba(16, 26, 14, 0.38), rgba(10, 16, 10, 0.88)); text-align: center; padding: 16px; overflow-y: auto; z-index: 30; }
+.logo { font-size: clamp(32px, 7.5vw, 76px); letter-spacing: 3px; color: var(--gold); text-shadow: 0 4px 0 #6b3d08, 0 8px 22px rgba(0, 0, 0, 0.65); }
+.tag { font-size: clamp(15px, 2.4vw, 22px); }
+.how { font-size: 13px; opacity: 0.88; max-width: 760px; }
+#loadbar { width: min(360px, 70vw); height: 12px; background: rgba(0, 0, 0, 0.5); border-radius: 6px; overflow: hidden; }
+#loadbar i { display: block; height: 100%; width: 0; background: var(--gold); }
+
+#heroSelect { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
+.heroCard { width: 170px; background: rgba(24, 20, 14, 0.84); border: 2px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 10px; text-align: left; cursor: pointer; }
+.heroCard.active { border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 211, 90, 0.35); }
+.heroCard.locked { opacity: 0.58; cursor: default; }
+.heroCard b { display: block; color: var(--gold); font-size: 15px; }
+.heroCard small { display: block; font-size: 11px; color: #bfe8b5; margin-bottom: 4px; }
+.heroCard p { font-size: 12px; line-height: 1.3; opacity: 0.9; }
+
+.modal { position: static; width: min(500px, 94vw); display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.modal.intro { width: min(580px, 94vw); text-align: left; }
+.modal.intro h2 { text-align: center; }
+.modal.intro #introText { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #fff7e0; }
+.modal h2 { color: var(--gold); font-size: 24px; }
+.shopGems { font-size: 17px; }
+#shopList { display: flex; flex-direction: column; gap: 8px; }
+.upgRow { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 8px 10px; text-align: left; }
+.upgRow b { display: block; color: var(--gold); font-size: 15px; }
+.upgRow small { font-size: 12px; opacity: 0.85; }
+.upgRow button { min-width: 96px; padding: 8px 12px; font-size: 14px; }
+.upgRow button:disabled { opacity: 0.45; cursor: default; transform: none; }
+.shopBtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+
+#errBanner { position: fixed; left: 10px; right: 10px; bottom: 10px; background: #9e1c1c; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 999; }
+
+/* Панель «Сейчас» больше не висит поверх игры: задание смотрите в журнале (J). */
+
+/* Миникарта */
+#minimapWrap { left: max(8px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); padding: 4px; display: flex; flex-direction: column; gap: 3px; align-items: center; pointer-events: none; }
+#minimap { width: 100px; height: 100px; border-radius: 8px; display: block; }
+#miniZone { font-size: 8.5px; letter-spacing: 1px; opacity: 0.85; text-transform: uppercase; }
+
+/* Короткие подсказки */
+#toast { left: 50%; top: 62px; transform: translateX(-50%); max-width: min(620px, 92vw); text-align: center; font-size: 13px; line-height: 1.35; padding: 7px 13px; z-index: 15; border-color: rgba(255, 211, 90, 0.8); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); pointer-events: none; }
+
+/* Крик о рывке во время удара Лешего */
+#danger { position: fixed; left: 50%; bottom: 186px; margin-left: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 16; pointer-events: none; text-shadow: 0 2px 8px #000; animation: dangerPulse 0.42s infinite alternate; }
+#danger b { font-size: 30px; color: #ff6a4a; letter-spacing: 2px; }
+#danger span { font-size: 15px; background: rgba(60, 10, 6, 0.82); border: 2px solid #ff6a4a; border-radius: 10px; padding: 4px 12px; color: #ffe4d6; }
+@keyframes dangerPulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.09); } }
+
+/* Заставка при входе в зону */
+#zoneSplash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; z-index: 14; text-align: center; padding: 20px; }
+#splashTitle { font-size: clamp(28px, 5vw, 52px); color: var(--gold); letter-spacing: 3px; text-shadow: 0 4px 0 #6b3d08, 0 8px 24px rgba(0, 0, 0, 0.8); }
+#splashSub { max-width: min(680px, 88vw); font-size: clamp(14px, 2vw, 19px); line-height: 1.4; background: rgba(20, 16, 10, 0.62); padding: 9px 16px; border-radius: 12px; }
+
+/* Журнал */
+#journal { background: radial-gradient(rgba(16, 26, 14, 0.82), rgba(8, 12, 8, 0.96)); z-index: 40; }
+.modal.journal { width: min(820px, 96vw); max-height: 92vh; padding: 16px; }
+.jHead { display: flex; justify-content: space-between; align-items: center; }
+.jHead h2 { font-size: 24px; }
+.jHead .btn { min-width: 44px; padding: 6px 12px; font-size: 18px; box-shadow: none; }
+.jTabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid rgba(255, 211, 90, 0.25); padding-bottom: 8px; }
+.jTabs button { border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ink); border-radius: 10px 10px 0 0; padding: 9px 14px; font: bold 14px var(--font); cursor: pointer; }
+.jTabs button.active { background: linear-gradient(#ffd35a, #e08a1c); color: #3a2204; }
+.jBody { overflow-y: auto; max-height: 62vh; text-align: left; padding-right: 4px; }
+.jStory p { font-size: 15px; line-height: 1.55; margin-bottom: 10px; }
+.jStory h3 { color: var(--gold); margin-bottom: 8px; }
+.jList { display: flex; flex-direction: column; gap: 8px; }
+.jCard { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 211, 90, 0.18); border-radius: 10px; padding: 10px 12px; }
+.jCard b { color: var(--gold); font-size: 15px; }
+.jCard small { display: block; margin: 2px 0 4px; opacity: 0.8; font-size: 12px; }
+.jCard p { font-size: 14px; line-height: 1.4; opacity: 0.95; }
+.jCard.done { border-color: rgba(126, 228, 139, 0.4); }
+.jCard.done b { color: #8ce89b; }
+.jCard.locked { opacity: 0.55; }
+.jCardHead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.jCardHead span { color: #fff2c8; font-size: 13px; white-space: nowrap; }
+.charmRow { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.12); }
+.charmRow.locked { opacity: 0.55; }
+.fatePick { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 211, 90, 0.25); color: #ffe7a8; }
+.bstats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.bstats span { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 3px 8px; font-size: 12px; color: #f0e6c8; white-space: nowrap; }
+.bestRow { display: flex; gap: 12px; align-items: flex-start; }
+.bestPic { flex: 0 0 104px; width: 104px; height: 104px; object-fit: contain; box-sizing: border-box; padding: 4px; border-radius: 12px; border: 1px solid rgba(255, 211, 90, 0.32); background: radial-gradient(circle at 50% 42%, rgba(255, 232, 160, 0.18), rgba(0, 0, 0, 0.34) 72%); }
+.bestInfo { flex: 1 1 auto; min-width: 0; }
+.jCard.locked .bestPic { filter: brightness(0.15) saturate(0.2); opacity: 0.5; }
+.btip { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 211, 90, 0.25); color: #ffe7a8; font-size: 13px; }
+.jNote { font-size: 13px; color: #d8f2c8; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 8px; }
+
+@media (max-width: 980px) {
+  #bottomHud { bottom: 68px; width: min(280px, calc(100vw - 300px)); min-width: 190px; }
+}
+
+@media (max-width: 760px), (max-height: 520px) {
+  .leftCol { width: min(200px, 48vw); }
+  #heroPanel { padding: 5px 8px; }
+  #topRight { font-size: 13px; gap: 4px; padding: 3px 5px; }
+  #topRight button { width: 30px; height: 30px; font-size: 14px; }
+  .heroCard { width: 148px; padding: 8px; }
+  #bubble { bottom: 76px; }
+  #bubble p { font-size: 13.5px; }
+  #bottomHud { bottom: 62px; width: min(240px, 62vw); padding: 3px 8px; gap: 6px; }
+  .hudStats { font-size: 11px; gap: 6px; }
+  #minimap { width: 84px; height: 84px; }
+  #minimapWrap { bottom: max(8px, env(safe-area-inset-bottom)); padding: 3px; }
+  #miniZone { font-size: 8px; }
+  #toast { top: 56px; font-size: 12.5px; }
+  #danger { bottom: 148px; }
+  #danger b { font-size: 24px; }
+  .jBody { max-height: 58vh; }
+  .jTabs button { padding: 8px 10px; font-size: 13px; }
+}

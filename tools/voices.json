@@ -1,0 +1,7 @@
+{
+ "_default": ["ru-RU-DmitryNeural", "+0%", "+0Hz", 1.0, ""],
+ "hero": ["ru-RU-DmitryNeural", "-4%", "-12Hz", 0.90, "bass=g=5:f=130"],
+ "boss": ["ru-RU-DmitryNeural", "-10%", "-22Hz", 0.74, "bass=g=7:f=110,aecho=0.8:0.7:90|180:0.3|0.18"],
+ "fairy": ["ru-RU-SvetlanaNeural", "-4%", "+4Hz", 1.04, "aecho=0.8:0.7:70|140:0.25|0.14"],
+ "trader": ["ru-RU-DmitryNeural", "+12%", "+8Hz", 1.07, "bass=g=3:f=150"]
+}
