@@ -1,0 +1,257 @@
+{
+  "id": "s09",
+  "act": 2,
+  "title": "Дедушка, выйди",
+  "location": "pogreb",
+  "timeOfDay": "day",
+  "durationMin": 90,
+  "size": "M",
+  "systems": ["M2", "M8"],
+  "layout": {
+    "room": "pogreb",
+    "spawn": { "x": 1440, "y": 860 },
+    "camera": { "zoom": 1.35 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M2",
+      "text": "Спуск по корзинам: земля, крупа, пар из бани и чей-то тяжёлый вздох за кадкой."
+    },
+    {
+      "id": "b02",
+      "system": "M2",
+      "text": "Полка едет по рельсу; за ней открывается Суседко без штанов, с крупой в бороде."
+    },
+    {
+      "id": "b03",
+      "system": "M8",
+      "text": "Пуговица или тесто с глазом: первое слово о том, кто здесь свой, а кто чужой."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Сорок горстей крупы и сорок свистков — счёт, который Суседко не может удержать."
+    },
+    {
+      "id": "b05",
+      "system": "M8",
+      "text": "Поверить или проверить: пуговица в бороде решает, будет ли у кота союзник под полом."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s09_token",
+      "options": [
+        { "value": "button", "label": "показать пуговицу" },
+        { "value": "dough", "label": "показать тесто" }
+      ]
+    },
+    {
+      "flag": "s09_whistles",
+      "options": [
+        { "value": "taken", "label": "взять свистки" },
+        { "value": "left", "label": "оставить свистки" }
+      ]
+    },
+    {
+      "flag": "s09_susedko",
+      "options": [
+        { "value": "ally", "label": "поверить Суседко" },
+        { "value": "offended", "label": "проверить Суседко" }
+      ]
+    }
+  ],
+  "flags": {
+    "s09_token": "unset",
+    "s09_whistles": "unset",
+    "s09_susedko": "unset",
+    "s09_grain": 0,
+    "s09_pants": false
+  },
+  "echo": ["13", "33"],
+  "assets": [
+    "pogreb",
+    "polki",
+    "kadka",
+    "susedko",
+    "testo",
+    "svistki",
+    "krupa",
+    "banya"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Дедушка, выйди", "sub": "день · погреб и баня" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "В погреб не лазь. Там дедушка живёт. Он не злой, но чужого не любит." },
+      { "do": "line", "who": "", "think": true, "text": "В погребе пахнет землёй, крупой и баней. И кто-то там тяжело сопит." },
+      { "do": "objective", "text": "Погреб" },
+      { "do": "toast", "text": "Спуск, полка, Суседко" },
+      { "do": "point", "enable": ["stairs"] }
+    ],
+    "interactions": {
+      "stairs": {
+        "once": true,
+        "label": "лестница наверх",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Корзины заменяют ступени. Лапы скользят по прутьям, из-под них летит труха." },
+          { "do": "cinematic", "name": "descent" },
+          { "do": "line", "who": "", "think": true, "text": "Полка едет по рельсу сама. За ней — ещё одна полка, и ещё. Кто-то переставляет утварь, пока я спускаюсь." },
+          { "do": "objective", "text": "Полка" },
+          { "do": "point", "enable": ["shelf"], "disable": ["stairs"] }
+        ]
+      },
+      "shelf": {
+        "once": true,
+        "label": "едущая полка",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Полка пахнет глиной и чужими руками. Она проезжает мимо и останавливается, будто ждёт." },
+          { "do": "cinematic", "name": "shelf_ride" },
+          { "do": "line", "who": "", "think": true, "text": "За полкой сидит дед. Штанов нет. Борода — есть. В бороде — крупа." },
+          { "do": "objective", "text": "Суседко" },
+          { "do": "point", "enable": ["susedko"], "disable": ["shelf"] }
+        ]
+      },
+      "susedko": {
+        "once": true,
+        "label": "Суседко",
+        "steps": [
+          { "do": "line", "who": "Суседко", "text": "Кто тут? Кот? У меня штаны украли. Крупу рассыпали. И свистки считают без меня." },
+          { "do": "cinematic", "name": "susedko_appear" },
+          { "do": "line", "who": "Суседко", "text": "Ты не вор. Вор бы не спускался. Покажи, что принёс, — и скажу, кто ты." },
+          { "do": "line", "who": "", "think": true, "text": "В лапе у меня пуговица из-под пола. Рядом — тесто с глазом. Что показать?" },
+          { "do": "objective", "text": "Пуговица или тесто" },
+          {
+            "do": "choice",
+            "id": "s09_token",
+            "prompt": "Что показать Суседко?",
+            "options": [
+              {
+                "value": "button",
+                "label": "Показать пуговицу",
+                "point": "choice_button",
+                "steps": [
+                  { "do": "set", "flags": { "s09_token": "button" } },
+                  { "do": "cinematic", "name": "token_button" },
+                  { "do": "line", "who": "Суседко", "text": "Приказчикова. Значит, ты не вор. Или вор, но свой. Это лучше." }
+                ]
+              },
+              {
+                "value": "dough",
+                "label": "Показать тесто",
+                "point": "choice_dough",
+                "steps": [
+                  { "do": "set", "flags": { "s09_token": "dough" } },
+                  { "do": "cinematic", "name": "token_dough" },
+                  { "do": "line", "who": "Суседко", "text": "Тесто с глазом. Моё тесто. Оно за тобой смотрело, теперь смотрит на меня. Ладно, свой." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Суседко", "text": "Крупу пересчитай. Сорок горстей. Ни одной меньше — иначе беда." },
+          { "do": "objective", "text": "Крупа" },
+          { "do": "point", "enable": ["grain"], "disable": ["susedko"] }
+        ]
+      },
+      "grain": {
+        "once": true,
+        "label": "рассыпанная крупа",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Крупа рассыпана по полу. Каждая крупинка пахнет амбаром и мышью." },
+          { "do": "cinematic", "name": "grain_count" },
+          { "do": "line", "who": "Суседко", "text": "Сорок? Ровно сорок? Я сам сбиваюсь на тридцать девяти. Ну-ка ещё раз, вслух." },
+          { "do": "line", "who": "", "think": true, "text": "Я считаю хвостом. Суседко считает бородой. Вместе выходит сорок." },
+          { "do": "counter", "name": "s09_grain", "delta": 40 },
+          { "do": "objective", "text": "Свистки" },
+          { "do": "point", "enable": ["whistles"], "disable": ["grain"] }
+        ]
+      },
+      "whistles": {
+        "once": true,
+        "label": "сорок свистков",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "На полке — свистки. Глиняные птицы без глаз. Их ровно сорок." },
+          { "do": "cinematic", "name": "whistles_count" },
+          { "do": "line", "who": "Суседко", "text": "Не тронь. Они для тех, кто внизу. Возьмёшь — услышат не те." },
+          {
+            "do": "choice",
+            "id": "s09_whistles",
+            "prompt": "Свистки на полке. Взять или оставить?",
+            "options": [
+              {
+                "value": "taken",
+                "label": "Взять свистки",
+                "point": "choice_take",
+                "steps": [
+                  { "do": "set", "flags": { "s09_whistles": "taken" } },
+                  { "do": "cinematic", "name": "whistles_take" },
+                  { "do": "line", "who": "", "think": true, "text": "Я беру один. Он тёплый, как чужая ладонь. Суседко делает вид, что не заметил." }
+                ]
+              },
+              {
+                "value": "left",
+                "label": "Оставить свистки",
+                "point": "choice_leave",
+                "steps": [
+                  { "do": "set", "flags": { "s09_whistles": "left" } },
+                  { "do": "cinematic", "name": "whistles_leave" },
+                  { "do": "line", "who": "", "think": true, "text": "Я оставляю свистки. Полка тихо звенит, будто прощается." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Суседко", "text": "Теперь про штаны. И про того, кто их взял. Ты мне веришь?" },
+          { "do": "line", "who": "", "think": true, "text": "Суседко смотрит прямо. Но в его бороде — пуговица. Та самая, которую я показывал." },
+          { "do": "objective", "text": "Поверить или проверить" },
+          { "do": "point", "enable": ["susedko_lie"], "disable": ["whistles"] }
+        ]
+      },
+      "susedko_lie": {
+        "label": "Суседко и его ложь",
+        "steps": [
+          {
+            "do": "choice",
+            "id": "s09_susedko",
+            "prompt": "Суседко врёт или нет?",
+            "options": [
+              {
+                "value": "ally",
+                "label": "Поверить Суседко",
+                "point": "choice_believe",
+                "steps": [
+                  { "do": "set", "flags": { "s09_susedko": "ally", "s09_pants": true } },
+                  { "do": "cinematic", "name": "believe" },
+                  { "do": "line", "who": "", "think": true, "text": "Верю. Штаны найдём. Суседко кивает и впервые перестаёт горбиться." }
+                ]
+              },
+              {
+                "value": "offended",
+                "label": "Проверить Суседко",
+                "point": "choice_check",
+                "steps": [
+                  { "do": "set", "flags": { "s09_susedko": "offended" } },
+                  { "do": "cinematic", "name": "check" },
+                  { "do": "line", "who": "", "think": true, "text": "Я сую нос в бороду. Там пуговица. Суседко багровеет: «Ну и ступай, умный. Без тебя разберусь.»" }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Суседко", "text": "Штаны под лестницей. Крупу я сам рассыпал. Пуговицу — сам спрятал. Теперь иди, а то ужин остынет." },
+          { "do": "line", "who": "", "think": true, "text": "Наверх. Из бани идёт пар, а по лестнице уже стучат чьи-то шаги." },
+          { "do": "objective", "text": "Ярмарка" },
+          { "do": "point", "disable": ["susedko_lie"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s10" }
+        ]
+      }
+    }
+  }
+}

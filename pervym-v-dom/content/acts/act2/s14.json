@@ -1,0 +1,273 @@
+{
+  "id": "s14",
+  "act": 2,
+  "title": "Четвёртая печь",
+  "location": "pech",
+  "timeOfDay": "morning",
+  "durationMin": 120,
+  "size": "L",
+  "systems": ["M4", "M8"],
+  "layout": {
+    "room": "pech",
+    "spawn": { "x": 1420, "y": 860 },
+    "camera": { "zoom": 1.35 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M8",
+      "text": "Голос из старой печи: шерстинка, бусина и пирожок — три способа вспомнить, кто здесь жил."
+    },
+    {
+      "id": "b02",
+      "system": "M8",
+      "text": "След лапы в кладке: печь помнит кота, которого ещё не было в этом доме."
+    },
+    {
+      "id": "b03",
+      "system": "M4",
+      "text": "Три места для нитки: лавка, табурет и окно — три способа оставить Фросю в доме."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Суседко в чугунке знает, кто разобрал кладку, и молчит до последнего."
+    },
+    {
+      "id": "b05",
+      "system": "M4",
+      "text": "Инструменты, щель, летняя кухня или ожидание: четвёртая печь чинится четырьмя разными способами."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s14_choice",
+      "options": [
+        { "value": "tools", "label": "взяться за инструменты" },
+        { "value": "gap", "label": "заглянуть в щель" },
+        { "value": "kitchen", "label": "уйти на летнюю кухню" },
+        { "value": "wait", "label": "лечь и ждать" }
+      ]
+    },
+    {
+      "flag": "s14_gap",
+      "options": [
+        { "value": "open", "label": "раскрыть щель" },
+        { "value": "closed", "label": "закрыть щель" }
+      ]
+    }
+  ],
+  "flags": {
+    "s14_choice": "unset",
+    "s14_gap": "unset",
+    "s14_yarn": "unset",
+    "s14_stove": false
+  },
+  "echo": ["15", "16", "20", "29", "33"],
+  "assets": [
+    "pech",
+    "kladka",
+    "nitka",
+    "susedko-v-chugunke",
+    "stekolshchitsa",
+    "rukavitsa"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Четвёртая печь", "sub": "утро · изба Агафьи, кладка" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Четвёртая не держит тепло. Класть заново — некому. Разве что ты, кот, умеешь." },
+      { "do": "line", "who": "", "think": true, "text": "Печь тёплая только у устья. Дальше — холод и трещина, из которой идёт чей-то голос." },
+      { "do": "line", "who": "", "think": true, "text": "Голос говорит без слов: шерстинка, бусина, пирожок. Он помнит кого-то, кто здесь жил до меня." },
+      { "do": "objective", "text": "Печь" },
+      { "do": "toast", "text": "Сначала — голос" },
+      { "do": "point", "enable": ["voice"] }
+    ],
+    "interactions": {
+      "voice": {
+        "once": true,
+        "label": "голос из печи",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Я прижимаюсь ухом к кирпичу. Внутри гудит, как в пустой бочке. Голос старый, усталый, но живой." },
+          { "do": "cinematic", "name": "voice_call" },
+          { "do": "line", "who": "Голос", "text": "Кто там тёплый? Кот? Шерстинка, бусина, пирожок. Принеси мне хоть что-нибудь, я и скажу, где трещина." },
+          { "do": "line", "who": "", "think": true, "text": "Шерстинка у меня своя. Бусина — в бороде Суседко. Пирожок — на столе у Агафьи." },
+          { "do": "objective", "text": "Кладка" },
+          { "do": "point", "enable": ["masonry"], "disable": ["voice"] }
+        ]
+      },
+      "masonry": {
+        "once": true,
+        "label": "кладка",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Кладка разобрана изнутри. Кирпичи лежат так, будто их вынимали не руками, а зубами." },
+          { "do": "cinematic", "name": "masonry_trace" },
+          { "do": "line", "who": "", "think": true, "text": "В одном кирпиче — след лапы. Кот. Большой. Не мой." },
+          { "do": "line", "who": "Голос", "text": "Это я. До тебя. Меня звали Пятном, и я тоже грелся у четвёртой. Пока она не остыла." },
+          { "do": "objective", "text": "Нитка" },
+          { "do": "point", "enable": ["yarn"], "disable": ["masonry"] }
+        ]
+      },
+      "yarn": {
+        "once": true,
+        "label": "нитка с узлом",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "На полу — нитка с узлом. Крупинка оставила. Узел тугой: его завязывали, чтобы не забыть." },
+          { "do": "cinematic", "name": "yarn_pull" },
+          { "do": "line", "who": "Голос", "text": "Нитка — для Фроси. Положи её туда, где ей будет тепло: на лавку, на табурет или на окно." },
+          { "do": "line", "who": "", "think": true, "text": "Три места. На лавке — простор. На табурете — близко к печи. На окне — видно, кто идёт." },
+          { "do": "objective", "text": "Куда положить нитку" },
+          { "do": "point", "enable": ["place_bench", "place_stove", "place_window"], "disable": ["yarn"] }
+        ]
+      },
+      "place_bench": {
+        "once": true,
+        "label": "на лавку",
+        "steps": [
+          { "do": "set", "flags": { "s14_yarn": "bench" } },
+          { "do": "cinematic", "name": "place_bench" },
+          { "do": "line", "who": "", "think": true, "text": "Нитка лежит на лавке. Тут Фрося сможет сесть и смотреть на дверь, не вставая." },
+          { "do": "line", "who": "Голос", "text": "Хорошее место. Тепло сюда доходит. Пусть сидит." },
+          { "do": "point", "enable": ["sedko"], "disable": ["place_bench", "place_stove", "place_window"] },
+          { "do": "objective", "text": "Чугунок" }
+        ]
+      },
+      "place_stove": {
+        "once": true,
+        "label": "на табурет",
+        "steps": [
+          { "do": "set", "flags": { "s14_yarn": "stove" } },
+          { "do": "cinematic", "name": "place_stove" },
+          { "do": "line", "who": "", "think": true, "text": "Нитка лежит у самой печи. Тут теплее всего и дымнее всего." },
+          { "do": "line", "who": "Голос", "text": "Близко. Может, слишком. Но кто я такой, чтобы спорить с котом." },
+          { "do": "point", "enable": ["sedko"], "disable": ["place_bench", "place_stove", "place_window"] },
+          { "do": "objective", "text": "Чугунок" }
+        ]
+      },
+      "place_window": {
+        "once": true,
+        "label": "на окно",
+        "steps": [
+          { "do": "set", "flags": { "s14_yarn": "window" } },
+          { "do": "cinematic", "name": "place_window" },
+          { "do": "line", "who": "", "think": true, "text": "Нитка лежит на подоконнике. Отсюда видно двор, дорогу и всех, кто приходит." },
+          { "do": "line", "who": "Голос", "text": "На окне — значит, ждать. Что ж, ждать тоже работа." },
+          { "do": "point", "enable": ["sedko"], "disable": ["place_bench", "place_stove", "place_window"] },
+          { "do": "objective", "text": "Чугунок" }
+        ]
+      },
+      "sedko": {
+        "once": true,
+        "label": "Суседко в чугунке",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "В чугунке кто-то сидит. Маленький, в соломе, с крупой в бороде. Суседко. Опять без штанов." },
+          { "do": "cinematic", "name": "sedko_iron" },
+          { "do": "line", "who": "Суседко", "text": "Не смотри так. Я тут греюсь. Печь-то четвёртая, а тепло одно на всех." },
+          { "do": "line", "who": "Суседко", "text": "Кладку разобрал не я. И не Пятно. Её разобрали, чтобы найти то, что за ней спрятали. Ищи сам." },
+          { "do": "objective", "text": "Решить, как чинить" },
+          { "do": "point", "enable": ["repair"], "disable": ["sedko"] }
+        ]
+      },
+      "repair": {
+        "once": true,
+        "label": "четвёртая печь",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Печь ждёт. Трещина дышит, кладка осыпается. Можно взяться за инструменты, заглянуть в щель, уйти на кухню — или просто лечь и ждать." },
+          {
+            "do": "choice",
+            "id": "s14_choice",
+            "prompt": "Как чинить четвёртую печь?",
+            "options": [
+              {
+                "value": "tools",
+                "label": "Взяться за инструменты",
+                "point": "choice_tools",
+                "steps": [
+                  { "do": "set", "flags": { "s14_choice": "tools", "s14_stove": true } },
+                  { "do": "cinematic", "name": "tools_fix" },
+                  { "do": "line", "who": "", "think": true, "text": "Я беру мастерок в зубы. Кирпич за кирпичом кладка встаёт на место. Печь держит тепло — пока держу я." },
+                  { "do": "line", "who": "Голос", "text": "Хорошая работа, кот. Теперь я помолчу. Мне больше не холодно." }
+                ]
+              },
+              {
+                "value": "gap",
+                "label": "Заглянуть в щель",
+                "point": "choice_gap",
+                "steps": [
+                  { "do": "set", "flags": { "s14_choice": "gap" } },
+                  { "do": "cinematic", "name": "gap_peek" },
+                  { "do": "line", "who": "", "think": true, "text": "В щели — холод и запах снега. Там что-то лежит: свёрток, перевязанный ниткой." },
+                  {
+                    "do": "choice",
+                    "id": "s14_gap",
+                    "prompt": "Щель раскрыта. Что делать?",
+                    "options": [
+                      {
+                        "value": "open",
+                        "label": "Раскрыть щель",
+                        "point": "choice_open",
+                        "steps": [
+                          { "do": "set", "flags": { "s14_gap": "open" } },
+                          { "do": "cinematic", "name": "gap_widen" },
+                          { "do": "line", "who": "", "think": true, "text": "Под полом — детский синий башмак. Второй. Тот, которого не хватало. Агафья узнает его сразу." },
+                          { "do": "line", "who": "Голос", "text": "Вот что искали. Вот что спрятали. Теперь пусть решают живые." }
+                        ]
+                      },
+                      {
+                        "value": "closed",
+                        "label": "Закрыть щель",
+                        "point": "choice_closed",
+                        "steps": [
+                          { "do": "set", "flags": { "s14_gap": "closed" } },
+                          { "do": "cinematic", "name": "gap_seal" },
+                          { "do": "line", "who": "", "think": true, "text": "Я заваливаю щель землёй. Холод остаётся под полом. Некоторые вещи пусть спят." },
+                          { "do": "line", "who": "Голос", "text": "Закрыл. Что ж. Значит, не время. Но ты запомни, где это лежало." }
+                        ]
+                      }
+                    ]
+                  },
+                  { "do": "line", "who": "", "think": true, "text": "Печь всё ещё холодная. Но трещина больше не дышит." }
+                ]
+              },
+              {
+                "value": "kitchen",
+                "label": "Уйти на летнюю кухню",
+                "point": "choice_kitchen",
+                "steps": [
+                  { "do": "set", "flags": { "s14_choice": "kitchen" } },
+                  { "do": "cinematic", "name": "kitchen_warm" },
+                  { "do": "line", "who": "", "think": true, "text": "На летней кухне тепло. Я ложусь у очага и слушаю, как в доме ходит Агафья и что-то напевает." },
+                  { "do": "line", "who": "Голос", "text": "Печь подождёт. Иногда важнее — просто согреться." }
+                ]
+              },
+              {
+                "value": "wait",
+                "label": "Лечь и ждать",
+                "point": "choice_wait",
+                "steps": [
+                  { "do": "set", "flags": { "s14_choice": "wait" } },
+                  { "do": "cinematic", "name": "wait_quiet" },
+                  { "do": "line", "who": "", "think": true, "text": "Я ложусь на половик у печи. Трещина тихо скрипит. Где-то в кладке вздыхает Пятно и тоже ждёт." },
+                  { "do": "line", "who": "Голос", "text": "Подождать — тоже ответ. Я подождал сорок лет. Ты можешь подождать до утра." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Агафья", "text": "Ну что, кот? Печь будет? Будущее — будет?" },
+          { "do": "line", "who": "", "think": true, "text": "Утро поднимается над Бережками. Четвёртая печь молчит — но уже не холодно." },
+          { "do": "point", "disable": ["repair"] },
+          { "do": "objective", "text": "Конец акта II" },
+          { "do": "wait", "ms": 700 },
+          { "do": "end", "text": "Конец акта II" }
+        ]
+      }
+    }
+  }
+}

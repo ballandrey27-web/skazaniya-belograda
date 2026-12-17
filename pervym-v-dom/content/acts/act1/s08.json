@@ -1,0 +1,243 @@
+{
+  "id": "s08",
+  "act": 1,
+  "title": "Место, где спал рыжий",
+  "location": "iznanka",
+  "timeOfDay": "night",
+  "durationMin": 60,
+  "size": "L",
+  "systems": ["M5", "M8"],
+  "layout": {
+    "room": "iznanka",
+    "spawn": { "x": 1980, "y": 780 },
+    "camera": { "zoom": 1.3 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M5",
+      "text": "Первый сон: печь остывает, половицы дышат, тепло остаётся там, где спал рыжий."
+    },
+    {
+      "id": "b02",
+      "system": "M5",
+      "text": "Переворот комнаты: под избой — та же изба, вывернутая наизнанку, с балками вместо пола."
+    },
+    {
+      "id": "b03",
+      "system": "M8",
+      "text": "Следы сметаны, амбара и мяты сходятся к двери в полу, из-под которой течёт вода."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Очередь мокрых людей стоит молча. У каждого в руках — одна вещь."
+    },
+    {
+      "id": "b05",
+      "system": "M8",
+      "text": "Крупинка с ниткой ждёт первого слова: сказать, спросить или поднять дужку молча."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s08_first_word",
+      "options": [
+        { "value": "talk", "label": "«Ты разговариваешь»" },
+        { "value": "question", "label": "«Я разговариваю?»" },
+        { "value": "silent", "label": "поднять дужку молча" }
+      ]
+    },
+    {
+      "flag": "s08_door",
+      "options": [
+        { "value": "hold", "label": "держать дверь" },
+        { "value": "close", "label": "закрыть дверь" }
+      ]
+    }
+  ],
+  "flags": {
+    "s08_first_word": "unset",
+    "s08_door": "unset",
+    "s08_trace": "unset"
+  },
+  "echo": ["13", "25", "31", "37"],
+  "assets": [
+    "iznanka",
+    "izba",
+    "voda",
+    "ochered",
+    "otrazhenie-lapy",
+    "krupinka",
+    "nitka",
+    "koleso"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Место, где спал рыжий", "sub": "вечер · изба → изнанка" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Ложись, кот. Ночью по половицам не ходи — они помнят больше, чем я." },
+      { "do": "line", "who": "", "think": true, "text": "Печь остывает. На половицах — тепло, которого там не должно быть." },
+      { "do": "objective", "text": "Сон" },
+      { "do": "wait", "ms": 400 },
+      { "do": "cinematic", "name": "sleep_roll" },
+      { "do": "line", "who": "", "think": true, "text": "Сон приходит не в голову, а в лапы." },
+      { "do": "cinematic", "name": "floor_turn" },
+      { "do": "line", "who": "", "think": true, "text": "Половицы расходятся. Под избой — другая изба, вывернутая наизнанку." },
+      { "do": "line", "who": "", "think": true, "text": "Пахнет сметаной, амбаром и мятой. Все три запаха ведут куда-то вглубь." },
+      { "do": "objective", "text": "Следы" },
+      { "do": "point", "enable": ["trace_smetana"] }
+    ],
+    "interactions": {
+      "trace_smetana": {
+        "once": true,
+        "label": "след сметаны",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Сметана. След тянется от опрокинутой крынки к тени стола." },
+          { "do": "cinematic", "name": "trace_smetana" },
+          { "do": "line", "who": "", "think": true, "text": "На краю следа — отпечаток лапы. Больше моей." },
+          { "do": "set", "flags": { "s08_trace": "smetana" } },
+          { "do": "objective", "text": "Следы" },
+          { "do": "point", "enable": ["trace_barn"], "disable": ["trace_smetana"] }
+        ]
+      },
+      "trace_barn": {
+        "once": true,
+        "label": "амбарная труха",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Амбар. Мышиная труха и варёная груша. Тот самый запах из щели." },
+          { "do": "cinematic", "name": "trace_barn" },
+          { "do": "line", "who": "", "think": true, "text": "След уходит под перевёрнутый стол — и возвращается, уже вместе со следующим." },
+          { "do": "set", "flags": { "s08_trace": "barn" } },
+          { "do": "objective", "text": "Следы" },
+          { "do": "point", "enable": ["trace_mint"], "disable": ["trace_barn"] }
+        ]
+      },
+      "trace_mint": {
+        "once": true,
+        "label": "след мяты",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Мята. Тот самый куст, только здесь он растёт вниз." },
+          { "do": "cinematic", "name": "trace_mint" },
+          { "do": "line", "who": "", "think": true, "text": "Все три следа сходятся к двери в полу. Из-под неё течёт вода." },
+          { "do": "set", "flags": { "s08_trace": "mint" } },
+          { "do": "objective", "text": "Дверь" },
+          { "do": "point", "enable": ["door"], "disable": ["trace_mint"] }
+        ]
+      },
+      "door": {
+        "once": true,
+        "label": "дверь в полу",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Дверь вставлена в пол вверх ногами. Из-под неё течёт вода — тёплая." },
+          { "do": "cinematic", "name": "door_water" },
+          { "do": "line", "who": "", "think": true, "text": "За дверью — очередь. Мокрые люди стоят молча, как будто ждут именно меня." },
+          { "do": "objective", "text": "Очередь" },
+          { "do": "point", "enable": ["water"], "disable": ["door"] }
+        ]
+      },
+      "water": {
+        "once": true,
+        "label": "вода",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Вода тёплая, как молоко. Лапы не скользят — они помнят дорогу." },
+          { "do": "cinematic", "name": "queue_water" },
+          { "do": "line", "who": "", "think": true, "text": "Очередь не двигается. Первый в ней держит погнутую дужку — от ведра или от коромысла." },
+          { "do": "objective", "text": "Слово" },
+          { "do": "point", "enable": ["queue"], "disable": ["water"] }
+        ]
+      },
+      "queue": {
+        "once": true,
+        "label": "очередь",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "У каждого в руках по одной вещи. Никто не смотрит друг на друга." },
+          { "do": "line", "who": "", "think": true, "text": "На пороге сидит Крупинка. В лапах — нитка с узлом." },
+          { "do": "cinematic", "name": "krupinka_thread" },
+          { "do": "line", "who": "Крупинка", "text": "Ты первый, кто дошёл. Говори. Или не говори." },
+          { "do": "objective", "text": "Первое слово" },
+          {
+            "do": "choice",
+            "id": "s08_first_word",
+            "prompt": "Крупинка ждёт. Что скажешь?",
+            "options": [
+              {
+                "value": "talk",
+                "label": "«Ты разговариваешь»",
+                "point": "choice_talk",
+                "steps": [
+                  { "do": "set", "flags": { "s08_first_word": "talk" } },
+                  { "do": "cinematic", "name": "first_talk" },
+                  { "do": "line", "who": "", "think": true, "text": "Слова выходят сами. Крупинка кивает так, будто ждала их всю жизнь." }
+                ]
+              },
+              {
+                "value": "question",
+                "label": "«Я разговариваю?»",
+                "point": "choice_question",
+                "steps": [
+                  { "do": "set", "flags": { "s08_first_word": "question" } },
+                  { "do": "cinematic", "name": "first_question" },
+                  { "do": "line", "who": "", "think": true, "text": "Вопрос повисает в воздухе. Крупинка улыбается: «Теперь — да»." }
+                ]
+              },
+              {
+                "value": "silent",
+                "label": "Поднять дужку молча",
+                "point": "choice_silent",
+                "steps": [
+                  { "do": "set", "flags": { "s08_first_word": "silent" } },
+                  { "do": "cinematic", "name": "first_silent" },
+                  { "do": "line", "who": "", "think": true, "text": "Я поднимаю дужку и ничего не говорю. Очередь впервые шевелится." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Крупинка", "text": "Слово сказано. Теперь держи дверь — или закрой её. Третьего не будет." },
+          { "do": "objective", "text": "Дверь" },
+          {
+            "do": "choice",
+            "id": "s08_door",
+            "prompt": "Вода держит дверь. Что делать?",
+            "options": [
+              {
+                "value": "hold",
+                "label": "Держать дверь",
+                "point": "choice_hold",
+                "steps": [
+                  { "do": "set", "flags": { "s08_door": "hold" } },
+                  { "do": "cinematic", "name": "door_hold" },
+                  { "do": "line", "who": "", "think": true, "text": "Я держу дверь лапами. Вода отступает. Очередь остаётся — и кто-то в ней кивает." }
+                ]
+              },
+              {
+                "value": "close",
+                "label": "Закрыть дверь",
+                "point": "choice_close",
+                "steps": [
+                  { "do": "set", "flags": { "s08_door": "close" } },
+                  { "do": "cinematic", "name": "door_close" },
+                  { "do": "line", "who": "", "think": true, "text": "Дверь закрывается. Вода поднимается до самых усов. Очередь исчезает." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Крупинка", "text": "Просыпайся, первый. Рыжий спал здесь до тебя — и оставил тебе место." },
+          { "do": "cinematic", "name": "wake" },
+          { "do": "line", "who": "Агафья", "text": "Кот? Ты чего спишь у самой печи? Опять половицы слушал?" },
+          { "do": "line", "who": "", "think": true, "text": "Под лапой — нитка с узлом. В шерсти — запах мяты. Акт первый кончился." },
+          { "do": "objective", "text": "Конец акта I" },
+          { "do": "wait", "ms": 900 },
+          { "do": "end", "text": "Конец акта I" }
+        ]
+      }
+    }
+  }
+}

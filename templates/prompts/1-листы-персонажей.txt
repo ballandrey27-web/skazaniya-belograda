@@ -1,0 +1,49 @@
+ЗАЧЕМ ЭТО
+Плоская графика: каждый персонаж игры — одна картинка, на которой он нарисован в шести позах
+(стоит, два шага, замах, удар, повержен). Игра сама переключает позы, и персонаж «оживает».
+
+КАК ДЕЛАТЬ
+1. В ChatGPT открой новый чат, вставь текст ниже (всё, что под чертой) одним сообщением и отправь.
+   Прикреплять ничего не надо.
+2. Придёт <N> картинок. Если ChatGPT остановился раньше, напиши ему: continue
+3. Сохрани все картинки в папку «Картинки» как есть: переименовывать не нужно.
+
+КАК ПОНЯТЬ, ЧТО КАРТИНКА ГОДНАЯ
+- на листе один и тот же персонаж ровно шесть раз, сеткой 3 на 2, все смотрят вправо;
+- позы не касаются друг друга и не обрезаны краем;
+- фон прозрачный или ровный серый, без пола, теней, надписей и рамок.
+Если что-то не так, попроси ChatGPT перерисовать только этот номер и назови, что поправить.
+
+------------------------------------------------------------------------
+
+CREATE <N> SEPARATE IMAGES, one image per item below, strictly in numbered order. Do not combine items. Generate as many as you can in this reply, then stop. When I write "continue", go on from the next number.
+
+WHAT THIS IS: character sprite sheets for a <genre, camera: e.g. top-down action game> that runs in a browser. Each item is ONE character shown in 6 animation poses.
+
+STYLE RULES (apply to every image):
+- <Art style in one or two sentences: e.g. stylized 3D render with hand-painted textures, bold clean shapes, saturated colors / pixel art / flat vector cartoon>.
+- <Mood: bright and friendly / dark and tense>. Every silhouette must read instantly even when the character is tiny on screen.
+- SAME LIGHT for all images: <key light: direction and color HEX>, <fill light HEX>.
+- Background: REAL TRANSPARENT PNG, fully clear around every figure. No white haze, no painted checkerboard. If transparency is impossible: perfectly flat even gray #808080.
+- No floor, no ground, no cast shadows, no dust, no motion lines, no magic effects, no flying projectiles, no glow halos around the figure.
+- No text, no letters, no numbers, no labels, no frames, no grid lines, no logos anywhere.
+
+SPRITE SHEET LAYOUT (every item):
+- Landscape 3:2 image. The SAME character drawn 6 times in a grid of 3 columns x 2 rows.
+- Same character, same proportions, same outfit, same colors and the same scale in all 6 poses.
+- Camera: full body, <three-quarter view from slightly above, about 30 degrees / strict side view>. In every pose the body and the face are turned to the RIGHT side of the image.
+- Huge empty gaps between the poses. Poses never touch or overlap each other, weapons included. Nothing is cropped by the image edge.
+- Pose order: top row left to right, then bottom row left to right:
+  1) IDLE: standing relaxed, weapon held low.
+  2) WALK A: mid-stride, left leg forward.
+  3) WALK B: mid-stride, right leg forward.
+  4) ATTACK WIND-UP: weapon pulled far back or raised high, about to strike.
+  5) ATTACK HIT: weapon fully swung forward at the end of the strike, body lunging to the right.
+  6) DEFEATED: knocked out, lying on the back, comic dizzy face. No blood, no wounds.
+- Archers and spellcasters: pose 4 is aiming or raising the staff, pose 5 is the moment right after the shot or the cast. Do not draw the arrow in flight or the spell itself.
+
+ITEMS:
+
+1. <NAME, role in the game>. <Body, face, colors with HEX, clothes, what makes the silhouette special>. Weapon: <weapon>.
+
+2. <...>

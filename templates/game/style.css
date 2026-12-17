@@ -1,0 +1,41 @@
+/* Интерфейс поверх игры. Всё, что нажимают пальцем, не меньше 44 пикселей. */
+:root { --ink: #fff7e0; --dark: rgba(24, 20, 14, 0.72); --gold: #ffd35a; --font: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #10140f; color: var(--ink);
+  font-family: var(--font); user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+.panel { position: fixed; background: var(--dark); border: 2px solid rgba(255, 211, 90, 0.5); border-radius: 12px; padding: 8px 12px; }
+#heroPanel { left: max(10px, env(safe-area-inset-left)); top: 10px; width: min(280px, 46vw); }
+#topRight { right: max(10px, env(safe-area-inset-right)); top: 10px; display: flex; gap: 12px; align-items: center; font-size: 18px; }
+#topRight button { width: 44px; height: 44px; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.14); color: var(--ink); font-size: 20px; cursor: pointer; }
+#topRight button.off { opacity: 0.4; text-decoration: line-through; }
+.bar { position: relative; height: 22px; background: rgba(0, 0, 0, 0.5); border-radius: 8px; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(#ff6a55, #c62a1d); transition: width 0.15s; }
+.bar span { position: absolute; inset: 0; text-align: center; font-size: 13px; line-height: 22px; text-shadow: 0 1px 2px #000; }
+
+#bubble { left: 50%; bottom: 96px; transform: translateX(-50%); max-width: min(560px, 90vw); text-align: center; pointer-events: none; }
+#bubble b { color: var(--gold); font-size: 14px; }
+#bubble p { font-size: 18px; }
+
+.btn { border: 0; border-radius: 14px; background: linear-gradient(#ffd35a, #e08a1c); color: #3a2204; font: bold 18px var(--font); cursor: pointer; box-shadow: 0 4px 0 #7a4a0c; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a4a0c; }
+.btn.big { padding: 16px 46px; font-size: 26px; }
+.btn.round { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 76px; height: 76px; border-radius: 50%; font-size: 26px; overflow: hidden; }
+.btn.round i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(0, 0, 0, 0.55); pointer-events: none; }
+
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(rgba(10, 16, 10, 0.25), rgba(10, 16, 10, 0.82)); text-align: center; padding: 20px; }
+.logo { font-size: clamp(40px, 9vw, 96px); letter-spacing: 4px; color: var(--gold); text-shadow: 0 4px 0 #6b3d08, 0 8px 22px rgba(0, 0, 0, 0.6); }
+.tag { font-size: clamp(16px, 2.6vw, 24px); }
+.how { font-size: 14px; opacity: 0.85; max-width: 760px; }
+#loadbar { width: min(360px, 70vw); height: 12px; background: rgba(0, 0, 0, 0.5); border-radius: 6px; overflow: hidden; }
+#loadbar i { display: block; height: 100%; width: 0; background: var(--gold); }
+
+@media (max-width: 760px), (max-height: 520px) {
+  #topRight { font-size: 15px; gap: 8px; padding: 4px 8px; }
+  .how { font-size: 12px; }
+  #bubble { bottom: 110px; }
+  #bubble p { font-size: 15px; }
+}

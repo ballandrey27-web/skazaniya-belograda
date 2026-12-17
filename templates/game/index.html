@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Моя игра</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="panel" id="heroPanel">
+    <div class="bar"><i id="hpFill"></i><span id="hpText"></span></div>
+  </div>
+  <div class="panel" id="topRight">
+    <span>★ <b id="score">0</b></span>
+    <span id="time">0:00</span>
+    <button id="mute" title="Звук">♪</button>
+  </div>
+  <div id="bubble" class="panel hidden"><b id="bubbleName"></b><p id="bubbleText"></p></div>
+  <button id="ability" class="btn round"><span id="abilityKey">Q</span><i id="abilityCd"></i></button>
+</div>
+
+<div id="title" class="screen">
+  <h1 class="logo">МОЯ ИГРА</h1>
+  <p class="tag">Одна строка о том, что здесь надо делать</p>
+  <div id="loadbar"><i id="loadFill"></i></div>
+  <button id="play" class="btn big hidden">ИГРАТЬ</button>
+  <p class="how">Клик или тап — идти и бить (можно зажать и вести) &nbsp;•&nbsp; стрелки тоже двигают &nbsp;•&nbsp; Q — способность</p>
+</div>
+
+<div id="end" class="screen hidden">
+  <h1 id="endTitle" class="logo"></h1>
+  <p id="endText" class="tag"></p>
+  <button id="again" class="btn big">ЕЩЁ РАЗ</button>
+</div>
+
+<!-- three.js нужен только объёмному рендеру (gfx3d.js). Пути относительные: на itch.io игра лежит не в корне сайта -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/jsm/" } }</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

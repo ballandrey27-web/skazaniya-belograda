@@ -1,0 +1,236 @@
+{
+  "id": "s10",
+  "act": 2,
+  "title": "Горшок, который не стынет",
+  "location": "yarmarka",
+  "timeOfDay": "day",
+  "durationMin": 90,
+  "size": "L",
+  "systems": ["M4", "M7"],
+  "layout": {
+    "room": "yarmarka",
+    "spawn": { "x": 180, "y": 840 },
+    "camera": { "zoom": 1.3 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M4",
+      "text": "Дорога на возу с яйцами или по плетню: два способа попасть на ярмарку и не разбить яйца."
+    },
+    {
+      "id": "b02",
+      "system": "M7",
+      "text": "Опыт с маслом на двух заслонках: капля уходит к холодной, и это видно каждому."
+    },
+    {
+      "id": "b03",
+      "system": "M4",
+      "text": "Пеструшка держит заслонку, пока кот пролезает под помост к модели печи."
+    },
+    {
+      "id": "b04",
+      "system": "M7",
+      "text": "Модель печи не стынет: в ней тепла ровно столько, сколько нужно старухе с замёрзшими руками."
+    },
+    {
+      "id": "b05",
+      "system": "M7",
+      "text": "Гордей считает локти и ждёт жену; кошель, тепло или след — три способа ответить на ожидание."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s10_road",
+      "options": [
+        { "value": "cart", "label": "на возу с яйцами" },
+        { "value": "fence", "label": "по плетню" }
+      ]
+    },
+    {
+      "flag": "s10_gordey",
+      "options": [
+        { "value": "thief", "label": "украсть кошель" },
+        { "value": "rest", "label": "погреться у печи" },
+        { "value": "follow", "label": "следить за Гордеем" }
+      ]
+    }
+  ],
+  "flags": {
+    "s10_road": "unset",
+    "s10_gordey": "unset",
+    "s10_eggs": 0,
+    "s10_heat": 0
+  },
+  "echo": ["14", "21", "29"],
+  "assets": [
+    "yarmarka",
+    "voz",
+    "yaytsa",
+    "zaslonki",
+    "maslo",
+    "model-pechi",
+    "gordey",
+    "pestrushka",
+    "staruha"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Горшок, который не стынет", "sub": "день · Бережки, ярмарка" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Сбегай в Бережки. Мне нужна соль, а тебе — чтобы тебя не было под ногами." },
+      { "do": "line", "who": "", "think": true, "text": "До ярмарки две дороги: воз с яйцами и плетень. Яйца скрипят, плетень качается." },
+      { "do": "objective", "text": "Ярмарка" },
+      { "do": "toast", "text": "Две дороги" },
+      {
+        "do": "choice",
+        "id": "s10_road",
+        "prompt": "Как добраться до ярмарки?",
+        "options": [
+          {
+            "value": "cart",
+            "label": "На возу с яйцами",
+            "point": "route_cart",
+            "steps": [
+              { "do": "set", "flags": { "s10_road": "cart", "s10_eggs": 1 } },
+              { "do": "cinematic", "name": "cart_ride" },
+              { "do": "line", "who": "", "think": true, "text": "Яйца целы. Возчик ругается, но не останавливается. Ярмарка ближе с каждым толчком." }
+            ]
+          },
+          {
+            "value": "fence",
+            "label": "По плетню",
+            "point": "route_fence",
+            "steps": [
+              { "do": "set", "flags": { "s10_road": "fence", "s10_eggs": 0 } },
+              { "do": "cinematic", "name": "fence_balance" },
+              { "do": "line", "who": "", "think": true, "text": "Плетень гнётся под лапами. Зато ни одного разбитого яйца — и видно всю ярмарку." }
+            ]
+          }
+        ]
+      },
+      { "do": "line", "who": "", "think": true, "text": "На ярмарке пахнет маслом, дымом и мокрой шерстью. На помосте кто-то показывает опыт." },
+      { "do": "objective", "text": "Опыт" },
+      { "do": "point", "enable": ["oil"] }
+    ],
+    "interactions": {
+      "oil": {
+        "once": true,
+        "label": "масло на заслонках",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Две заслонки: одна тёплая, другая холодная. На тёплую капают масло — и оно уходит вбок." },
+          { "do": "cinematic", "name": "oil_test" },
+          { "do": "line", "who": "", "think": true, "text": "Масло показывает, где тепло. Значит, печь можно нарисовать, но нельзя обмануть." },
+          { "do": "objective", "text": "Заслонка" },
+          { "do": "point", "enable": ["damper"], "disable": ["oil"] }
+        ]
+      },
+      "damper": {
+        "once": true,
+        "label": "заслонка",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "За заслонкой — Пеструшка. Она держит её рогом и смотрит так, будто это её работа." },
+          { "do": "cinematic", "name": "damper_hold" },
+          { "do": "line", "who": "", "think": true, "text": "Под помостом темно. Пеструшка кивает: лезь, я подержу." },
+          { "do": "objective", "text": "Под помостом" },
+          { "do": "point", "enable": ["under"], "disable": ["damper"] }
+        ]
+      },
+      "under": {
+        "once": true,
+        "label": "под помостом",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Под помостом пахнет пылью и глиной. Между ножками стоит маленькая печь." },
+          { "do": "cinematic", "name": "under_crawl" },
+          { "do": "line", "who": "", "think": true, "text": "Модель печи. Внутри — уголёк, который не гаснет. Кто-то греет на нём руки." },
+          { "do": "objective", "text": "Модель печи" },
+          { "do": "point", "enable": ["model"], "disable": ["under"] }
+        ]
+      },
+      "model": {
+        "once": true,
+        "label": "модель печи",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Печь не стынет. И не греет больше, чем нужно. Ровно столько, чтобы хватило на одного." },
+          { "do": "cinematic", "name": "model_light" },
+          { "do": "counter", "name": "s10_heat", "delta": 1 },
+          { "do": "line", "who": "", "think": true, "text": "На краю помоста сидит старуха. Руки у неё белые, как снег." },
+          { "do": "objective", "text": "Старуха" },
+          { "do": "point", "enable": ["oldwoman"], "disable": ["model"] }
+        ]
+      },
+      "oldwoman": {
+        "once": true,
+        "label": "старуха с замёрзшими руками",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Старуха держит руки над холодной заслонкой. Ждёт, когда кто-нибудь придёт и погреет." },
+          { "do": "cinematic", "name": "old_hands" },
+          { "do": "line", "who": "Старуха", "text": "Кот? Иди сюда, пушистый. У меня руки не гнутся, а печь всё не несут." },
+          { "do": "line", "who": "", "think": true, "text": "Я ложусь ей на колени. Руки оттаивают. Она говорит: «Гордей обещал. Гордей всегда обещает.»" },
+          { "do": "objective", "text": "Гордей" },
+          { "do": "point", "enable": ["gordey"], "disable": ["oldwoman"] }
+        ]
+      },
+      "gordey": {
+        "once": true,
+        "label": "Гордей",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Гордей считает в тетради локти, яйца и чью-то жену. На кота он не смотрит." },
+          { "do": "cinematic", "name": "gordey_wait" },
+          { "do": "line", "who": "Гордей", "text": "Соль есть. Печь будет. Жена — как получится. Кот, не сиди на тетради." },
+          { "do": "line", "who": "", "think": true, "text": "У него за поясом кошель. Рядом — тёплая печь. А вдали — дорога, по которой он всё смотрит." },
+          {
+            "do": "choice",
+            "id": "s10_gordey",
+            "prompt": "Что сделать с Гордеем и его ожиданием?",
+            "options": [
+              {
+                "value": "thief",
+                "label": "Украсть кошель",
+                "point": "choice_thief",
+                "steps": [
+                  { "do": "set", "flags": { "s10_gordey": "thief" } },
+                  { "do": "cinematic", "name": "thief" },
+                  { "do": "line", "who": "", "think": true, "text": "Кошель уходит в шерсть. Гордей хватается за пояс и смотрит на дорогу — туда, где должна появиться жена." }
+                ]
+              },
+              {
+                "value": "rest",
+                "label": "Погреться у печи",
+                "point": "choice_rest",
+                "steps": [
+                  { "do": "set", "flags": { "s10_gordey": "rest" } },
+                  { "do": "cinematic", "name": "rest" },
+                  { "do": "line", "who": "", "think": true, "text": "Печь держит тепло. Гордей садится рядом и перестаёт считать. На минуту в тетради нет ни одной цифры." }
+                ]
+              },
+              {
+                "value": "follow",
+                "label": "Следить за Гордеем",
+                "point": "choice_follow",
+                "steps": [
+                  { "do": "set", "flags": { "s10_gordey": "follow" } },
+                  { "do": "cinematic", "name": "follow" },
+                  { "do": "line", "who": "", "think": true, "text": "Гордей уходит за лавки. Там, у плетня, стоит женщина с пустыми руками. Он идёт к ней медленно, как к холодной печи." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Гордей", "text": "Кот. Если увидишь её — скажи, что печь я поставил. Скажи, что жду." },
+          { "do": "line", "who": "", "think": true, "text": "Соль в зубах, тепло в шерсти. Домой — по плетню, чтобы не растерять." },
+          { "do": "objective", "text": "Стена" },
+          { "do": "point", "disable": ["gordey"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s11" }
+        ]
+      }
+    }
+  }
+}

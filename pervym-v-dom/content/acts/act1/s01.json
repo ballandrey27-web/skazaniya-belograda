@@ -1,0 +1,178 @@
+{
+  "id": "s01",
+  "act": 1,
+  "title": "Белое в синем",
+  "location": "izba-agafyi",
+  "timeOfDay": "morning",
+  "durationMin": 30,
+  "size": "L",
+  "systems": ["M1", "M3", "M8"],
+  "layout": {
+    "room": "izba-agafyi",
+    "spawn": { "x": 1180, "y": 790 },
+    "camera": { "zoom": 1.5 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M1",
+      "text": "Первый запуск: камера у пола, кот просыпается на половике у двери."
+    },
+    {
+      "id": "b02",
+      "system": "M1",
+      "text": "Три пути к крынке: рубахи и полка, таз под лавкой, пустая корзина."
+    },
+    {
+      "id": "b03",
+      "system": "M3",
+      "text": "Крынка падает, молоко уходит в таз; кот впервые видит белое в синем."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Первый выбор без меню: лакать, сдвинуть крышку Пеструшке или оставить половину."
+    },
+    {
+      "id": "b05",
+      "system": "M7",
+      "text": "Агафья замечает беспорядок и привязывает бантик к шерсти — метка «свой»."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s01_share",
+      "options": [
+        { "value": "none", "label": "лакать всё" },
+        { "value": "pestrushka", "label": "сдвинуть крышку Пеструшке" },
+        { "value": "half", "label": "оставить половину" }
+      ]
+    }
+  ],
+  "flags": {
+    "s01_share": "unset",
+    "s01_bow": false,
+    "s01_wet": false,
+    "s01_jug": "hanging"
+  },
+  "echo": ["05", "17", "38"],
+  "assets": [
+    "izba-agafyi",
+    "krynka",
+    "taz",
+    "rubahi",
+    "polka",
+    "korzina",
+    "frosya",
+    "agafya",
+    "bantik"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Белое в синем", "sub": "утро · изба Агафьи" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Ты у меня весь в деда. Тот тоже просыпался голодный и сразу будил женщину." },
+      { "do": "line", "who": "", "think": true, "text": "За стеной скребут ложкой по глине. Ухо поворачивается само." },
+      { "do": "line", "who": "", "think": true, "text": "В сенях Фрося подвешивает к потолку синюю крынку. Под ней — таз воды." },
+      { "do": "line", "who": "", "think": true, "text": "Хочу." },
+      { "do": "objective", "text": "Хочу" },
+      { "do": "toast", "text": "Три пути: рубахи, таз, корзина" },
+      { "do": "point", "enable": ["shirts", "basin", "basket"] }
+    ],
+    "interactions": {
+      "shirts": {
+        "once": true,
+        "label": "рубахи и полка",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Рубахи пахнут Фросей. Полка скрипит под лапой. С полки — на верёвку, с верёвки — к синему боку." },
+          { "do": "cinematic", "name": "climb_shirts" },
+          { "do": "sub", "name": "spill" }
+        ]
+      },
+      "basin": {
+        "once": true,
+        "label": "таз под лавкой",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Таз на три пальца не достаёт до крынки. Подкатить бы." },
+          { "do": "set", "flags": { "s01_wet": true } },
+          { "do": "cinematic", "name": "basin_push" },
+          { "do": "sub", "name": "spill" }
+        ]
+      },
+      "basket": {
+        "once": true,
+        "label": "корзина для полотенец",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Пустая корзина пахнет полотенцем. Сесть — и Фрося сама поднимет." },
+          { "do": "cinematic", "name": "basket_lift" },
+          { "do": "sub", "name": "spill" }
+        ]
+      }
+    },
+    "fragments": {
+      "spill": [
+        { "do": "cinematic", "name": "jug_fall" },
+        { "do": "set", "flags": { "s01_jug": "spilled" } },
+        { "do": "objective", "text": "Ещё" },
+        {
+          "do": "choice",
+          "id": "s01_share",
+          "prompt": "Крынка пуста. Молоко — в тазу. Что делать?",
+          "options": [
+            {
+              "value": "none",
+              "label": "Лакать до дна",
+              "point": "choice_lick",
+              "steps": [
+                { "do": "set", "flags": { "s01_share": "none" } },
+                { "do": "line", "who": "", "think": true, "text": "Язык достаёт до дна. На дне — белый цветок с одним синим лепестком." }
+              ]
+            },
+            {
+              "value": "pestrushka",
+              "label": "Сдвинуть крышку Пеструшке",
+              "point": "choice_share",
+              "steps": [
+                { "do": "set", "flags": { "s01_share": "pestrushka" } },
+                { "do": "line", "who": "", "think": true, "text": "Крышка уезжает по полу к окну. За стеклом знакомая полосатая тень жмурится." }
+              ]
+            },
+            {
+              "value": "half",
+              "label": "Оставить половину",
+              "point": "choice_half",
+              "steps": [
+                { "do": "set", "flags": { "s01_share": "half" } },
+                { "do": "line", "who": "", "think": true, "text": "Половина — ей. Усы слизаны, след молока остался на языке." }
+              ]
+            }
+          ]
+        },
+        { "do": "line", "who": "Фрося", "text": "Ба! А он вырос, пока ел. Теперь назад в корзинку не влезет." },
+        { "do": "line", "who": "Агафья", "text": "Не влезет — коромысло ему выдай. Пойдёт за новой." },
+        {
+          "do": "if",
+          "flag": "s01_wet",
+          "then": [
+            { "do": "line", "who": "", "think": true, "text": "Фрося сушит меня на столе рядом с крынкой. За мокрую победу на шерсти остаётся полотняный бантик." }
+          ],
+          "else": [
+            { "do": "line", "who": "", "think": true, "text": "Агафья всё равно замечает беспорядок и привязывает к шерсти полотняный бантик." }
+          ]
+        },
+        { "do": "cinematic", "name": "bow" },
+        { "do": "set", "flags": { "s01_bow": true } },
+        { "do": "objective", "text": "Дом" },
+        { "do": "wait", "ms": 900 },
+        { "do": "next", "scene": "s02" }
+      ]
+    }
+  }
+}

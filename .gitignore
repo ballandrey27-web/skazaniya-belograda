@@ -1,17 +1,16 @@
-# Рабочие и тяжёлые папки — не для репозитория игры
+# Служебные и тяжёлые рабочие папки (не для репозитория)
 _backups/
 _incoming/
-персы/
-pervym-v-dom/
-templates/
 *.zip
 *.log
 
-# Методички и заметки для разработки (не часть игры)
-game-maker*.md
-Гайд — как работает скилл.md
+# Сборка и зависимости прототипа главы 2 (исходники и ассеты — в репозитории)
+pervym-v-dom/node_modules/
+pervym-v-dom/dist/
+pervym-v-dom/tools/out/
 
-# В _tools храним только нужные скрипты (нарезка листов, портреты, проверки)
+# В _tools храним скрипты нарезки/проверок и рабочие копии листов художника;
+# остальные превью и скриншоты из _tools/out — локальные
 _tools/*
 !_tools/analyze_sheets.py
 !_tools/apply_meta.py
@@ -35,3 +34,7 @@ _tools/*
 !_tools/make_elder_atlas.py
 !_tools/make_home_atlases.py
 !_tools/make_npc_atlas.py
+!_tools/out/
+_tools/out/*
+!_tools/out/sheets_2026-12-16/
+!_tools/out/sheets_2026-12-16/**

@@ -1,0 +1,67 @@
+{
+  "texture": "cat-jump.png",
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "origin": {
+    "x": 0.5,
+    "y": 0.75390625
+  },
+  "animations": [
+    {
+      "key": "cat-jump-S",
+      "start": 0,
+      "end": 7,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-SE",
+      "start": 8,
+      "end": 15,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-E",
+      "start": 16,
+      "end": 23,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-NE",
+      "start": 24,
+      "end": 31,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-N",
+      "start": 32,
+      "end": 39,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-NW",
+      "start": 40,
+      "end": 47,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-W",
+      "start": 48,
+      "end": 55,
+      "frameRate": 9,
+      "repeat": 0
+    },
+    {
+      "key": "cat-jump-SW",
+      "start": 56,
+      "end": 63,
+      "frameRate": 9,
+      "repeat": 0
+    }
+  ]
+}

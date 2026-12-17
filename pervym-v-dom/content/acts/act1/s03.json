@@ -1,0 +1,208 @@
+{
+  "id": "s03",
+  "act": 1,
+  "title": "Та самая трава",
+  "location": "ogorody",
+  "timeOfDay": "day",
+  "durationMin": 45,
+  "size": "M",
+  "systems": ["M2", "M3", "M6", "M7"],
+  "layout": {
+    "room": "ogorody",
+    "spawn": { "x": 300, "y": 700 },
+    "camera": { "zoom": 1.45 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M2",
+      "text": "Пыльная корзина, сухой стебелёк кошачьей мяты на дне. Цель — «Ещё»."
+    },
+    {
+      "id": "b02",
+      "system": "M2",
+      "text": "Три похожих запаха: мелисса ведёт к пчёлам, перечная мята — к квасу, котовник — к козе Марфе."
+    },
+    {
+      "id": "b03",
+      "system": "M3",
+      "text": "Коза не пускает за изгородь: бантик, лопух или поездка на спине."
+    },
+    {
+      "id": "b04",
+      "system": "M6",
+      "text": "На поляне — куст мяты и выбор: отдать старому коту, сберечь или покататься."
+    },
+    {
+      "id": "b05",
+      "system": "M3",
+      "text": "Свист носом, соцветие в корзинке или собственная тень, надувающаяся как жаба."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s03_mint",
+      "options": [
+        { "value": "given", "label": "отдать старому коту" },
+        { "value": "kept", "label": "сберечь соцветие" },
+        { "value": "rolled", "label": "покататься в кусте" }
+      ]
+    }
+  ],
+  "flags": {
+    "s03_mint": "unset",
+    "s03_goat": "unset",
+    "s03_smell": "unset",
+    "s03_whistle": false,
+    "s03_shadow": false
+  },
+  "echo": ["18", "24", "38"],
+  "assets": [
+    "ogorody",
+    "myata",
+    "melissa",
+    "perechaya",
+    "kotosnik",
+    "koza-marfa",
+    "staryi-kot",
+    "ten-zhaba",
+    "lukoshko"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Та самая трава", "sub": "день · огороды" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "Чих! В пыльной корзине — сухой стебелёк кошачьей мяты." },
+      { "do": "line", "who": "", "think": true, "text": "Вдох. На секунду весь мир становится прекрасно понятен." },
+      { "do": "objective", "text": "Ещё" },
+      { "do": "toast", "text": "Три похожих запаха" },
+      { "do": "point", "enable": ["melissa", "pepper", "catnip"] }
+    ],
+    "interactions": {
+      "melissa": {
+        "once": true,
+        "label": "мелисса",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Мелисса. Сладко, тонко — и сразу пчёлы у улья. Не туда." }
+        ]
+      },
+      "pepper": {
+        "once": true,
+        "label": "мята перечная",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Мята перечная. Резко, до слёз. Рядом — кувшин кваса. Опять не туда." }
+        ]
+      },
+      "catnip": {
+        "once": true,
+        "label": "котовник",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Котовник. Тот самый. Ведёт за изгородь — к козе Марфе." },
+          { "do": "set", "flags": { "s03_smell": "catnip" } },
+          { "do": "objective", "text": "За изгородь" },
+          { "do": "point", "enable": ["gate"], "disable": ["melissa", "pepper"] }
+        ]
+      },
+      "gate": {
+        "label": "коза Марфа",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Марфа стоит поперёк тропы и жуёт. Просто так не пропустит." },
+          {
+            "do": "choice",
+            "id": "s03_goat",
+            "prompt": "Коза не пускает. Что делать?",
+            "options": [
+              {
+                "value": "bow",
+                "label": "Дать бантик",
+                "point": "choice_bow",
+                "steps": [
+                  { "do": "set", "flags": { "s03_goat": "bow" } },
+                  { "do": "cinematic", "name": "fence_open" },
+                  { "do": "line", "who": "", "think": true, "text": "Марфа жуёт бантик с видом величайшей милости. Путь открыт." }
+                ]
+              },
+              {
+                "value": "lure",
+                "label": "Заманить к лопуху",
+                "point": "choice_burdock",
+                "steps": [
+                  { "do": "set", "flags": { "s03_goat": "lure" } },
+                  { "do": "cinematic", "name": "fence_open" },
+                  { "do": "line", "who": "", "think": true, "text": "Марфа уходит к лопуху. Я проскакиваю за изгородь, пока она не передумала." }
+                ]
+              },
+              {
+                "value": "ride",
+                "label": "Проехать на спине",
+                "point": "choice_ride",
+                "steps": [
+                  { "do": "set", "flags": { "s03_goat": "ride" } },
+                  { "do": "cinematic", "name": "goat_ride" },
+                  { "do": "line", "who": "", "think": true, "text": "Пока хозяйка доит соседку, я еду на Марфе. Спина тёплая и очень неудобная." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "", "think": true, "text": "За изгородью пахнет сильнее. Куст мяты где-то у самого забора." },
+          { "do": "objective", "text": "Куст мяты" },
+          { "do": "point", "enable": ["mint_bush"], "disable": ["gate"] }
+        ]
+      },
+      "mint_bush": {
+        "label": "куст мяты",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Куст. Покататься во всём кусте — вот что нужно." },
+          { "do": "cinematic", "name": "mint_roll" },
+          {
+            "do": "choice",
+            "id": "s03_mint",
+            "prompt": "Мята в лапах. Что с ней делать?",
+            "options": [
+              {
+                "value": "given",
+                "label": "Отдать старому коту",
+                "point": "choice_oldcat",
+                "steps": [
+                  { "do": "set", "flags": { "s03_mint": "given", "s03_whistle": true } },
+                  { "do": "line", "who": "", "think": true, "text": "Старик жуёт веточку и учит коротко свистеть носом: «тут тёплое»." }
+                ]
+              },
+              {
+                "value": "kept",
+                "label": "Сберечь соцветие",
+                "point": "choice_basket",
+                "steps": [
+                  { "do": "set", "flags": { "s03_mint": "kept" } },
+                  { "do": "line", "who": "", "think": true, "text": "Соцветие ложится на дно корзинки. Пахнет домом и немного — чужим сном." }
+                ]
+              },
+              {
+                "value": "rolled",
+                "label": "Покататься в кусте",
+                "point": "choice_bush",
+                "steps": [
+                  { "do": "set", "flags": { "s03_mint": "rolled", "s03_shadow": true } },
+                  { "do": "cinematic", "name": "shadow_toad" },
+                  { "do": "line", "who": "", "think": true, "text": "Тень надувается, как жаба. Я ловлю её лапой — и она ловит меня." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Травница", "text": "Говорила я, на исходе луны собирать нельзя." },
+          { "do": "line", "who": "Её муж", "text": "Так он и в полную приходит." },
+          { "do": "objective", "text": "Двор" },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s04" }
+        ]
+      }
+    }
+  }
+}

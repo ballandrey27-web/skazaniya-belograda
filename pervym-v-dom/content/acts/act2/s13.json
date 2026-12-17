@@ -1,0 +1,249 @@
+{
+  "id": "s13",
+  "act": 2,
+  "title": "Слово на ночь",
+  "location": "sny",
+  "timeOfDay": "night",
+  "durationMin": 90,
+  "size": "L",
+  "systems": ["M5", "M8"],
+  "layout": {
+    "room": "sny",
+    "spawn": { "x": 900, "y": 900 },
+    "camera": { "zoom": 1.3 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M5",
+      "text": "Вход в сон: три сна рядом — приказчик без штанов, Барин с палкой, Агафья у стола."
+    },
+    {
+      "id": "b02",
+      "system": "M5",
+      "text": "Подстройка дыхания: сны качаются в такт коту, пока все трое не совпадут."
+    },
+    {
+      "id": "b03",
+      "system": "M8",
+      "text": "Вещь, которой не может быть: синий башмак мальчика лежит в сне Агафьи."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Первое письмо: прочесть, спросить имя или не будить — три способа войти в чужую память."
+    },
+    {
+      "id": "b05",
+      "system": "M8",
+      "text": "Первое слово человеку: сказать вслух или промолчать, пока сон не растаял."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s13_dream",
+      "options": [
+        { "value": "clerk", "label": "сон приказчика" },
+        { "value": "barin", "label": "сон Барина" },
+        { "value": "agafya", "label": "сон Агафьи" }
+      ]
+    },
+    {
+      "flag": "s13_agafya",
+      "options": [
+        { "value": "ally", "label": "прочесть письмо" },
+        { "value": "name", "label": "спросить имя" },
+        { "value": "suspect", "label": "не будить" }
+      ]
+    }
+  ],
+  "flags": {
+    "s13_dream": "unset",
+    "s13_agafya": "unset",
+    "s13_night_speech": false,
+    "s13_shoe": false
+  },
+  "echo": ["20", "12", "31"],
+  "assets": [
+    "sny",
+    "bashmak",
+    "pismo",
+    "agafya",
+    "prikazchik-bez-shtanov",
+    "barin-s-palkoy"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Слово на ночь", "sub": "ночь · сны" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "Я засыпаю на половике, а просыпаюсь там, где спят все сразу. Сны висят вокруг, как пузыри." },
+      { "do": "line", "who": "Крупинка", "text": "Три сна. В каждом — своя вещь. Войди в один, а остальные подождут." },
+      { "do": "objective", "text": "Сон" },
+      { "do": "toast", "text": "Три сна и порог" },
+      {
+        "do": "choice",
+        "id": "s13_dream",
+        "prompt": "В какой сон войти первым?",
+        "options": [
+          {
+            "value": "clerk",
+            "label": "Сон приказчика",
+            "point": "choice_clerk",
+            "steps": [
+              { "do": "set", "flags": { "s13_dream": "clerk" } },
+              { "do": "cinematic", "name": "dream_clerk" },
+              { "do": "line", "who": "", "think": true, "text": "Приказчик спит без штанов. Во сне он их ищет: перебирает бумаги, заглядывает под стол. Штанов нет и здесь." }
+            ]
+          },
+          {
+            "value": "barin",
+            "label": "Сон Барина",
+            "point": "choice_barin",
+            "steps": [
+              { "do": "set", "flags": { "s13_dream": "barin" } },
+              { "do": "cinematic", "name": "dream_barin" },
+              { "do": "line", "who": "", "think": true, "text": "Барин спит с палкой в зубах. Во сне он стережёт кость, которую никто не собирается отнимать." }
+            ]
+          },
+          {
+            "value": "agafya",
+            "label": "Сон Агафьи",
+            "point": "choice_agafya",
+            "steps": [
+              { "do": "set", "flags": { "s13_dream": "agafya" } },
+              { "do": "cinematic", "name": "dream_agafya" },
+              { "do": "line", "who": "", "think": true, "text": "У Агафьи во сне тепло. На столе — чашка, которой нет в доме. Под столом — синий башмак." }
+            ]
+          }
+        ]
+      },
+      { "do": "line", "who": "", "think": true, "text": "Три сна сходятся у порога. Порог — единственное место, где можно стоять сразу во всех." },
+      { "do": "objective", "text": "Порог" },
+      { "do": "point", "enable": ["threshold"] }
+    ],
+    "interactions": {
+      "threshold": {
+        "once": true,
+        "label": "порог",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Порог мягкий, как вода. Я переступаю — и оказываюсь внутри всех трёх снов сразу." },
+          { "do": "cinematic", "name": "threshold_enter" },
+          { "do": "line", "who": "", "think": true, "text": "Приказчик бормочет во сне: «Штаны... соль... жена». Барин вздыхает. Агафья дышит ровно." },
+          { "do": "objective", "text": "Дыхание" },
+          { "do": "point", "enable": ["breath"], "disable": ["threshold"] }
+        ]
+      },
+      "breath": {
+        "once": true,
+        "label": "дыхание",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Чтобы войти глубже, надо дышать как они. Три вдоха, три выдоха — и сны качнутся в такт." },
+          { "do": "cinematic", "name": "breath_sync" },
+          { "do": "line", "who": "", "think": true, "text": "Сны совпадают. На полу между ними лежит вещь, которой не может быть в этом доме." },
+          { "do": "objective", "text": "Башмак" },
+          { "do": "point", "enable": ["shoe"], "disable": ["breath"] }
+        ]
+      },
+      "shoe": {
+        "once": true,
+        "label": "башмак мальчика",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Синий детский башмак. Маленький. С мокрым песком в носке." },
+          { "do": "cinematic", "name": "shoe_find" },
+          { "do": "set", "flags": { "s13_shoe": true } },
+          { "do": "line", "who": "", "think": true, "text": "Агафья во сне тянется к нему, но не берёт. Рядом лежит письмо, сложенное вчетверо." },
+          { "do": "objective", "text": "Письмо" },
+          { "do": "point", "enable": ["letter"], "disable": ["shoe"] }
+        ]
+      },
+      "letter": {
+        "once": true,
+        "label": "письмо",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Письмо пахнет бумагой и чужой ладонью. Буквы ровные, как половицы." },
+          { "do": "cinematic", "name": "letter_find" },
+          { "do": "line", "who": "", "think": true, "text": "Агафья спит рядом. Если тронуть письмо — она почувствует. Если спросить — ответит не сразу." },
+          {
+            "do": "choice",
+            "id": "s13_agafya",
+            "prompt": "Что спросить у спящей Агафьи?",
+            "options": [
+              {
+                "value": "ally",
+                "label": "«Прочти письмо»",
+                "point": "choice_read_letter",
+                "steps": [
+                  { "do": "set", "flags": { "s13_agafya": "ally" } },
+                  { "do": "cinematic", "name": "read_letter" },
+                  { "do": "line", "who": "Агафья", "text": "«...вернусь к Покрову...» Кот? Это ты? Я думала, письма больше не будет." }
+                ]
+              },
+              {
+                "value": "name",
+                "label": "«Как его звали»",
+                "point": "choice_name",
+                "steps": [
+                  { "do": "set", "flags": { "s13_agafya": "name" } },
+                  { "do": "cinematic", "name": "ask_name" },
+                  { "do": "line", "who": "Агафья", "text": "Лёня. Леонтий. Он не любил, когда его звали Лёней. Говорил: я уже большой." }
+                ]
+              },
+              {
+                "value": "suspect",
+                "label": "Не будить",
+                "point": "choice_dont_wake",
+                "steps": [
+                  { "do": "set", "flags": { "s13_agafya": "suspect" } },
+                  { "do": "cinematic", "name": "dont_wake" },
+                  { "do": "line", "who": "", "think": true, "text": "Я отхожу. Письмо остаётся у неё под рукой. Некоторые вопросы лучше не задавать во сне." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Агафья", "text": "Кот? Ты здесь? Надо же. Впервые кто-то пришёл ко мне во сне и не стал есть пирожок." },
+          { "do": "objective", "text": "Слово" },
+          {
+            "do": "choice",
+            "id": "s13_night_speech",
+            "prompt": "Сказать человеку слово?",
+            "options": [
+              {
+                "value": "speak",
+                "label": "Сказать вслух",
+                "point": "choice_speak",
+                "steps": [
+                  { "do": "set", "flags": { "s13_night_speech": true } },
+                  { "do": "cinematic", "name": "speak" },
+                  { "do": "line", "who": "", "think": false, "text": "«Я здесь», — говорю я. Агафья не вздрагивает. Только кивает, будто ждала этого всю жизнь." }
+                ]
+              },
+              {
+                "value": "silent",
+                "label": "Промолчать",
+                "point": "choice_silent",
+                "steps": [
+                  { "do": "set", "flags": { "s13_night_speech": false } },
+                  { "do": "cinematic", "name": "silent" },
+                  { "do": "line", "who": "", "think": true, "text": "Я ложусь у её руки и молчу. Слово остаётся на утро — если утро будет." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Агафья", "text": "Спи, кот. Утром печь надо переложить. Четвёртая совсем не держит тепло." },
+          { "do": "line", "who": "", "think": true, "text": "Сны тают. Под лапой — холодный пол, а в ушах — чей-то голос из старой печи." },
+          { "do": "objective", "text": "Четвёртая печь" },
+          { "do": "point", "disable": ["letter"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s14" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+ЗАЧЕМ ЭТО
+Объекты мира для 3D: дома, деревья, камни, сундуки. Сервису Image-to-3D нужен один объект
+на картинке, на белом фоне, видимый немного сверху и сбоку.
+
+КАК ДЕЛАТЬ
+1. В ChatGPT вставь текст ниже (всё, что под чертой) и отправь. Прикреплять ничего не надо.
+2. Придёт <N> картинок, на каждой один объект. Если ChatGPT остановился, напиши ему: continue
+3. Каждую годную картинку загрузи на сайт Image-to-3D (настройки я написал в чате) и скачай
+   файл GLB в папку «Модели». Файл называй как объект: «<Название 1>», «<Название 2>» и так далее.
+
+Если генераций на сайте не хватает на всё — делай по порядку: первые в списке важнее.
+
+КАК ПОНЯТЬ, ЧТО КАРТИНКА ГОДНАЯ
+- объект один, целиком в кадре, с пустыми полями вокруг;
+- под ним нет куска земли и тени, фон чисто белый;
+- тонких висящих деталей (цепи, верёвки, отдельные листья) немного: из них модель выходит рваной.
+
+------------------------------------------------------------------------
+
+CREATE <N> SEPARATE IMAGES, one image per item below, strictly in numbered order. Generate as many as you can in this reply, then stop. When I write "continue", go on from the next number.
+
+Each image shows ONE single game object for a <genre and world>, in <the art style of the game: e.g. a stylized 3D render look with hand-painted textures: chunky exaggerated shapes, saturated colors, clean readable silhouette>. These pictures will be the input for an image-to-3D generator.
+
+RULES FOR EVERY IMAGE:
+- Exactly one object, complete, centered, with an empty margin on every side.
+- Three-quarter view from slightly above (like a game asset preview), so the front, one side and the top are visible.
+- Plain flat pure white background (#FFFFFF). No ground, no grass patch under the object, no cast shadow, no text, no frame.
+- Soft, even, neutral lighting. No glow halos around the object, no dramatic shadows.
+- No characters, no animals.
+- Square 1:1, 1024x1024.
+
+THE OBJECTS:
+1. <NAME> — <shape, material, colors, what makes it recognizable>.
+2. <...>

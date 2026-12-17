@@ -1,0 +1,170 @@
+{
+  "id": "s06",
+  "act": 1,
+  "title": "На какой крыше солнце",
+  "location": "kryshi",
+  "timeOfDay": "rain",
+  "durationMin": 45,
+  "size": "M",
+  "systems": ["M1", "M3", "M8"],
+  "layout": {
+    "room": "kryshi",
+    "spawn": { "x": 300, "y": 800 },
+    "camera": { "zoom": 1.35 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M1",
+      "text": "Дождь идёт по скату крыши, вода собирается в лужах и уходит в трубу."
+    },
+    {
+      "id": "b02",
+      "system": "M1",
+      "text": "Полоса солнца ползёт по черепице быстрее, чем успеваешь поставить лапу."
+    },
+    {
+      "id": "b03",
+      "system": "M3",
+      "text": "Бельё на верёвке падает от порыва ветра, голуби взлетают всей стаей."
+    },
+    {
+      "id": "b04",
+      "system": "M3",
+      "text": "Промокшая Фрося держит черепок — обломок черепицы, который нельзя показывать Агафье."
+    },
+    {
+      "id": "b05",
+      "system": "M8",
+      "text": "Прижаться, утянуть черепок или уснуть рядом: у каждого пути своя цена и своё право на крышу."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s06_roof",
+      "options": [
+        { "value": "comfort", "label": "тереться о Фросю" },
+        { "value": "secret", "label": "утянуть черепок" },
+        { "value": "report", "label": "уснуть рядом" }
+      ]
+    }
+  ],
+  "flags": {
+    "s06_roof": "unset",
+    "s06_wet": false
+  },
+  "echo": ["36", "38"],
+  "assets": [
+    "kryshi",
+    "belio",
+    "golubi",
+    "cherepok",
+    "frosya",
+    "dozhd",
+    "truba"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "На какой крыше солнце", "sub": "дождь · крыши" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "Дождь стучит по черепице. Лапы скользят, вода пахнет железом." },
+      { "do": "line", "who": "", "think": true, "text": "На дальней крыше лежит тёплое пятно. Оно движется — значит, живое." },
+      { "do": "objective", "text": "Солнце" },
+      { "do": "toast", "text": "Солнце, бельё, голуби" },
+      { "do": "point", "enable": ["sun"] }
+    ],
+    "interactions": {
+      "sun": {
+        "once": true,
+        "label": "полоса солнца",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Полоса солнца уходит вбок, как рыба от лапы. Я за ней." },
+          { "do": "cinematic", "name": "sun_chase" },
+          { "do": "line", "who": "", "think": true, "text": "Тепло остаётся на кончиках пальцев. Теперь — бельё." },
+          { "do": "objective", "text": "Бельё" },
+          { "do": "point", "enable": ["laundry"], "disable": ["sun"] }
+        ]
+      },
+      "laundry": {
+        "once": true,
+        "label": "бельё на верёвке",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Простыни пахнут мылом. Одну я трогаю — и она падает вниз, в дождь." },
+          { "do": "cinematic", "name": "laundry_fall" },
+          { "do": "line", "who": "", "think": true, "text": "Где-то внизу вскрикивает Фрося. Надо успеть раньше, чем она поднимется." },
+          { "do": "objective", "text": "Голуби" },
+          { "do": "point", "enable": ["doves"], "disable": ["laundry"] }
+        ]
+      },
+      "doves": {
+        "once": true,
+        "label": "голуби",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Голуби сидят плотно, как чешуя. Достаточно одного шага — и вверх поднимется вся стая." },
+          { "do": "cinematic", "name": "doves_flap" },
+          { "do": "line", "who": "", "think": true, "text": "Под голубями, у самой трубы, сидит Фрося. Мокрая. С черепком в руках." },
+          { "do": "objective", "text": "Фрося" },
+          { "do": "point", "enable": ["frosya"], "disable": ["doves"] }
+        ]
+      },
+      "frosya": {
+        "label": "промокшая Фрося",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Фрося прячет черепок под плащом. Руки у неё дрожат — не от холода." },
+          { "do": "cinematic", "name": "frosya_wet" },
+          { "do": "line", "who": "Фрося", "text": "Не смотри так. Это не я разбила. Только Агафье не говори." },
+          {
+            "do": "choice",
+            "id": "s06_roof",
+            "prompt": "Фрося и черепок. Что делать?",
+            "options": [
+              {
+                "value": "comfort",
+                "label": "Тереться о неё",
+                "point": "choice_comfort",
+                "steps": [
+                  { "do": "set", "flags": { "s06_roof": "comfort", "s06_wet": true } },
+                  { "do": "cinematic", "name": "comfort" },
+                  { "do": "line", "who": "", "think": true, "text": "Я трусь о мокрый плащ. Фрося смеётся сквозь зубы и перестаёт дрожать." }
+                ]
+              },
+              {
+                "value": "secret",
+                "label": "Утянуть черепок",
+                "point": "choice_secret",
+                "steps": [
+                  { "do": "set", "flags": { "s06_roof": "secret" } },
+                  { "do": "cinematic", "name": "secret" },
+                  { "do": "line", "who": "", "think": true, "text": "Черепок уходит в шерсть. Фрося делает вид, что не заметила. Теперь это наша тайна." }
+                ]
+              },
+              {
+                "value": "report",
+                "label": "Уснуть рядом",
+                "point": "choice_report",
+                "steps": [
+                  { "do": "set", "flags": { "s06_roof": "report" } },
+                  { "do": "cinematic", "name": "report" },
+                  { "do": "line", "who": "", "think": true, "text": "Я ложусь у её ног. Дождь перестаёт иметь значение. Фрося остаётся на крыше — пока я сплю." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Фрося", "text": "Ладно, кот. Считай, что мы договорились. Только с крыши не падай." },
+          { "do": "line", "who": "", "think": true, "text": "Внизу скрипит дверь. Агафья зовёт ужинать — и почему-то сразу всех." },
+          { "do": "objective", "text": "Изба" },
+          { "do": "point", "disable": ["frosya"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s07" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "s11",
+  "act": 2,
+  "title": "Мышиное число",
+  "location": "stena",
+  "timeOfDay": "day",
+  "durationMin": 90,
+  "size": "L",
+  "systems": ["M2", "M7", "M8"],
+  "layout": {
+    "room": "stena",
+    "spawn": { "x": 260, "y": 860 },
+    "camera": { "zoom": 1.3 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M2",
+      "text": "Лабиринт в стене: ходы, норы и след мыши, ведущий к меняльной лавке."
+    },
+    {
+      "id": "b02",
+      "system": "M7",
+      "text": "Косточки вишен и три пропавшие поставки: мышиный счёт длиннее человеческого."
+    },
+    {
+      "id": "b03",
+      "system": "M7",
+      "text": "Весы показывают недовес; из-под чашки выпадает береста с вопросом."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "Ворон Макар читает по слогам: «ВЫ ВЕДЬ ТАМ?» — и ждёт ответа за всех."
+    },
+    {
+      "id": "b05",
+      "system": "M8",
+      "text": "Мир, изгнание или охота: от этого зависит, кем станет Крупинка для мышиного числа."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s11_letter",
+      "options": [
+        { "value": "read", "label": "прочесть бересту" },
+        { "value": "hidden", "label": "спрятать бересту" }
+      ]
+    },
+    {
+      "flag": "s11_krupinka",
+      "options": [
+        { "value": "ally", "label": "заключить мир" },
+        { "value": "neutral", "label": "изгнать мышей" },
+        { "value": "offended", "label": "начать охоту" }
+      ]
+    }
+  ],
+  "flags": {
+    "s11_letter": "unset",
+    "s11_krupinka": "unset",
+    "s11_pits": 0,
+    "s11_weight": 0
+  },
+  "echo": ["13", "34"],
+  "assets": [
+    "stena",
+    "labirint",
+    "vesy",
+    "kostochki",
+    "beresta",
+    "makar",
+    "krupinka",
+    "myshi"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Мышиное число", "sub": "день · стена меняльной лавки" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "За обоями пахнет мышами, берестой и чужим страхом. Крупинка оставила нитку — она ведёт в стену." },
+      { "do": "line", "who": "Фрося", "text": "Кот! Если полезешь в стену — не трогай весы. Меняльная лавка и так считает нас всех." },
+      { "do": "objective", "text": "Стена" },
+      { "do": "toast", "text": "Ходы, косточки, весы" },
+      { "do": "point", "enable": ["maze"] }
+    ],
+    "interactions": {
+      "maze": {
+        "once": true,
+        "label": "ходы в стене",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Ходы узкие. Стены пахнут мышами, пол — вишнёвыми косточками." },
+          { "do": "cinematic", "name": "maze_run" },
+          { "do": "line", "who": "", "think": true, "text": "Три поставки не дошли до лавки. Мыши говорят: их съели крысы. Крысы говорят: их съели люди." },
+          { "do": "objective", "text": "Косточки" },
+          { "do": "point", "enable": ["pits"], "disable": ["maze"] }
+        ]
+      },
+      "pits": {
+        "once": true,
+        "label": "косточки вишен",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Косточки лежат кучкой. Их считают не штуками, а зимами." },
+          { "do": "cinematic", "name": "pits_count" },
+          { "do": "counter", "name": "s11_pits", "delta": 128 },
+          { "do": "line", "who": "", "think": true, "text": "Сто двадцать восемь. Мышиное число. Я сбиваюсь на сотне — и начинаю заново." },
+          { "do": "objective", "text": "Поставки" },
+          { "do": "point", "enable": ["delivery"], "disable": ["pits"] }
+        ]
+      },
+      "delivery": {
+        "once": true,
+        "label": "пропавшие поставки",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Три мешочка: соль, крупа и что-то сладкое. На каждом — след зуба, но не мышиного." },
+          { "do": "cinematic", "name": "delivery_trace" },
+          { "do": "line", "who": "", "think": true, "text": "Тень уходит к весам. Кто-то считает чужое добро и не хочет, чтобы считали его." },
+          { "do": "objective", "text": "Весы" },
+          { "do": "point", "enable": ["scales"], "disable": ["delivery"] }
+        ]
+      },
+      "scales": {
+        "once": true,
+        "label": "весы",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "На весах — гиря и мешочек. Мешочек легче, чем должен быть." },
+          { "do": "cinematic", "name": "scales_weigh" },
+          { "do": "counter", "name": "s11_weight", "delta": -1 },
+          { "do": "line", "who": "", "think": true, "text": "Из-под чашки выпадает береста. На ней процарапано: «ВЫ ВЕДЬ ТАМ?»" },
+          { "do": "objective", "text": "Береста" },
+          { "do": "point", "enable": ["letter"], "disable": ["scales"] }
+        ]
+      },
+      "letter": {
+        "once": true,
+        "label": "береста",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Береста. Буквы кривые, но живые. Их писали не рукой, а лапой." },
+          { "do": "cinematic", "name": "letter_find" },
+          {
+            "do": "choice",
+            "id": "s11_letter",
+            "prompt": "Что делать с берестой?",
+            "options": [
+              {
+                "value": "read",
+                "label": "Прочесть бересту",
+                "point": "choice_read",
+                "steps": [
+                  { "do": "set", "flags": { "s11_letter": "read" } },
+                  { "do": "cinematic", "name": "letter_read" },
+                  { "do": "line", "who": "", "think": true, "text": "«ВЫ ВЕДЬ ТАМ?» — спрашивают мыши у всех, кто больше их. Читаю вслух. Береста теплеет." }
+                ]
+              },
+              {
+                "value": "hidden",
+                "label": "Спрятать бересту",
+                "point": "choice_hide",
+                "steps": [
+                  { "do": "set", "flags": { "s11_letter": "hidden" } },
+                  { "do": "cinematic", "name": "letter_hide" },
+                  { "do": "line", "who": "", "think": true, "text": "Я прячу бересту под половицу. Вопрос остаётся, но теперь его никто не задаст." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "", "think": true, "text": "Наверху хлопают крылья. Ворон Макар знает буквы лучше меня." },
+          { "do": "objective", "text": "Макар" },
+          { "do": "point", "enable": ["makar"], "disable": ["letter"] }
+        ]
+      },
+      "makar": {
+        "once": true,
+        "label": "ворон Макар",
+        "steps": [
+          { "do": "line", "who": "Макар", "text": "Кар. Письмо. Мышиное. Читаю по слогам: ВЫ. ВЕДЬ. ТАМ?" },
+          { "do": "cinematic", "name": "makar_talk" },
+          { "do": "line", "who": "Макар", "text": "Спрашивают: есть ли кто больше них. Я сказал: есть. Они не поверили. Теперь спросят тебя." },
+          { "do": "line", "who": "", "think": true, "text": "У норы сидит Крупинка. В лапах — нитка с узлом. Она ждала, пока я дочитаю." },
+          { "do": "objective", "text": "Крупинка" },
+          { "do": "point", "enable": ["krupinka"], "disable": ["makar"] }
+        ]
+      },
+      "krupinka": {
+        "once": true,
+        "label": "Крупинка",
+        "steps": [
+          { "do": "line", "who": "Крупинка", "text": "Ты дошёл. Теперь решай. Мышиное число больше не сходится: три поставки пропали, двое свидетелей молчат." },
+          { "do": "cinematic", "name": "krupinka_meet" },
+          { "do": "line", "who": "Крупинка", "text": "Мир — это когда считают всех. Изгнание — когда считают только своих. Охота — когда не считают никого." },
+          {
+            "do": "choice",
+            "id": "s11_krupinka",
+            "prompt": "Мышиное число. Что решить?",
+            "options": [
+              {
+                "value": "ally",
+                "label": "Заключить мир",
+                "point": "choice_peace",
+                "steps": [
+                  { "do": "set", "flags": { "s11_krupinka": "ally" } },
+                  { "do": "cinematic", "name": "peace" },
+                  { "do": "line", "who": "", "think": true, "text": "Я сажусь рядом с Крупинкой. Мыши выходят из нор и считаются. Впервые число сходится." }
+                ]
+              },
+              {
+                "value": "neutral",
+                "label": "Изгнать мышей",
+                "point": "choice_exile",
+                "steps": [
+                  { "do": "set", "flags": { "s11_krupinka": "neutral" } },
+                  { "do": "cinematic", "name": "exile" },
+                  { "do": "line", "who": "", "think": true, "text": "Крупинка уводит мышей в другой ход. Число остаётся, но за стеной становится тихо." }
+                ]
+              },
+              {
+                "value": "offended",
+                "label": "Начать охоту",
+                "point": "choice_hunt",
+                "steps": [
+                  { "do": "set", "flags": { "s11_krupinka": "offended" } },
+                  { "do": "cinematic", "name": "hunt" },
+                  { "do": "line", "who": "", "think": true, "text": "Я бью лапой по полу. Мыши исчезают. Крупинка смотрит на меня так, будто я съел её нитку." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Крупинка", "text": "Иди к реке. Там мост, который держится на четырёх. Если он упадёт — мышиное число станет короче." },
+          { "do": "line", "who": "", "think": true, "text": "За стеной скрипит телега. Пахнет мокрым деревом и лошадьми." },
+          { "do": "objective", "text": "Мост" },
+          { "do": "point", "disable": ["krupinka"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s12" }
+        ]
+      }
+    }
+  }
+}

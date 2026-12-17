@@ -1,0 +1,195 @@
+{
+  "id": "s05",
+  "act": 1,
+  "title": "Рыба, которая лает",
+  "location": "pristan",
+  "timeOfDay": "day",
+  "durationMin": 60,
+  "size": "L",
+  "systems": ["M1", "M4", "M9"],
+  "layout": {
+    "room": "pristan",
+    "spawn": { "x": 220, "y": 800 },
+    "camera": { "zoom": 1.4 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M1",
+      "text": "Маршрут по бочкам и мачте: доски скользкие, чайки кричат, вода пахнет рыбой."
+    },
+    {
+      "id": "b02",
+      "system": "M1",
+      "text": "Корзина рыбы у самой кромки. Хвост торчит, слюна капает на доски."
+    },
+    {
+      "id": "b03",
+      "system": "M4",
+      "text": "Под перевёрнутой лодкой застрял Барин: хвост прижат, глаза просят."
+    },
+    {
+      "id": "b04",
+      "system": "M9",
+      "text": "Котята под кормой пищат. Рыба пахнет одинаково — и для кота, и для них."
+    },
+    {
+      "id": "b05",
+      "system": "M9",
+      "text": "Три решения о Барине и два о рыбе: остаться, освободить, поднять лай; стащить или поделиться."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s05_barin",
+      "options": [
+        { "value": "stuck", "label": "пройти мимо" },
+        { "value": "free", "label": "освободить Барина" },
+        { "value": "hoarse", "label": "поднять лай" }
+      ]
+    },
+    {
+      "flag": "s05_fish",
+      "options": [
+        { "value": "stolen", "label": "стащить рыбу" },
+        { "value": "shared", "label": "поделиться с котятами" }
+      ]
+    }
+  ],
+  "flags": {
+    "s05_barin": "unset",
+    "s05_fish": "unset",
+    "s05_rope": false
+  },
+  "echo": ["12", "35"],
+  "assets": [
+    "pristan",
+    "lodka",
+    "korzina-ryby",
+    "barin",
+    "kotyata",
+    "verevka",
+    "bochki",
+    "machta"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Рыба, которая лает", "sub": "день · пристань" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "Тина, смола и рыба. От корзины тянет так, что уши поворачиваются раньше головы." },
+      { "do": "line", "who": "Агафья", "text": "Кот! К пристани не ходи. Там Барин." },
+      { "do": "line", "who": "", "think": true, "text": "Барин — пёс. Рыба — рыба. Ничего сложного." },
+      { "do": "objective", "text": "Рыба" },
+      { "do": "toast", "text": "Корзина, лодка, котята" },
+      { "do": "point", "enable": ["fish"] }
+    ],
+    "interactions": {
+      "fish": {
+        "once": true,
+        "label": "корзина рыбы",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Сельдь. Хвост торчит из корзины, чешуя ловит свет." },
+          { "do": "cinematic", "name": "fish_smell" },
+          { "do": "line", "who": "", "think": true, "text": "За корзиной — перевёрнутая лодка. Под ней кто-то тяжело сопит." },
+          { "do": "objective", "text": "Лодка" },
+          { "do": "point", "enable": ["boat"], "disable": ["fish"] }
+        ]
+      },
+      "boat": {
+        "once": true,
+        "label": "перевёрнутая лодка",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Под лодкой лежит Барин. Хвост прижат, уши виновато опущены." },
+          { "do": "cinematic", "name": "boat_rock" },
+          { "do": "line", "who": "Барин", "text": "Гав. (То есть: помоги, кот. Скажи, что я не виноват.)" },
+          { "do": "objective", "text": "Барин" },
+          {
+            "do": "choice",
+            "id": "s05_barin",
+            "prompt": "Пёс застрял под лодкой. Что делать?",
+            "options": [
+              {
+                "value": "free",
+                "label": "Освободить Барина",
+                "point": "choice_free",
+                "steps": [
+                  { "do": "set", "flags": { "s05_barin": "free" } },
+                  { "do": "cinematic", "name": "boat_lift" },
+                  { "do": "line", "who": "", "think": true, "text": "Лодка встаёт на ребро. Барин вылезает, отряхивается и делает вид, что так и планировал." }
+                ]
+              },
+              {
+                "value": "hoarse",
+                "label": "Поднять лай",
+                "point": "choice_bark",
+                "steps": [
+                  { "do": "set", "flags": { "s05_barin": "hoarse" } },
+                  { "do": "cinematic", "name": "bark" },
+                  { "do": "line", "who": "", "think": true, "text": "Я лаю. Барин от неожиданности дёргается, лодка слетает сама. Голос у меня хриплый, но убедительный." }
+                ]
+              },
+              {
+                "value": "stuck",
+                "label": "Пройти мимо",
+                "point": "choice_leave",
+                "steps": [
+                  { "do": "set", "flags": { "s05_barin": "stuck" } },
+                  { "do": "cinematic", "name": "pass_by" },
+                  { "do": "line", "who": "", "think": true, "text": "У меня своя дорога. Барин смотрит вслед долго и молча." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "", "think": true, "text": "Корзина всё ещё пахнет. Под кормой пищат котята — тихо, на три голоса." },
+          { "do": "objective", "text": "Рыба" },
+          { "do": "point", "enable": ["basket"], "disable": ["boat"] }
+        ]
+      },
+      "basket": {
+        "label": "рыба и котята",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Можно унести рыбу и никому не объяснять. А можно отдать котятам — они меньше меня и глупее." },
+          {
+            "do": "choice",
+            "id": "s05_fish",
+            "prompt": "Рыба в зубах. Кому она?",
+            "options": [
+              {
+                "value": "stolen",
+                "label": "Стащить рыбу",
+                "point": "choice_steal",
+                "steps": [
+                  { "do": "set", "flags": { "s05_fish": "stolen" } },
+                  { "do": "cinematic", "name": "fish_grab" },
+                  { "do": "line", "who": "", "think": true, "text": "Рыба моя. Мир подождёт хотя бы до первого укуса." }
+                ]
+              },
+              {
+                "value": "shared",
+                "label": "Поделиться с котятами",
+                "point": "choice_share",
+                "steps": [
+                  { "do": "set", "flags": { "s05_fish": "shared" } },
+                  { "do": "cinematic", "name": "fish_share" },
+                  { "do": "line", "who": "", "think": true, "text": "Котята набрасываются. Один отнимает хвост, второй делит голову. Мне достаётся запах." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "", "think": true, "text": "Сзади скрипят доски. Кто-то идёт с ведром и говорит о крыше, которая протекает." },
+          { "do": "objective", "text": "Крыши" },
+          { "do": "point", "disable": ["basket"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s06" }
+        ]
+      }
+    }
+  }
+}

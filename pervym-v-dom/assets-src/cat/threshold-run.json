@@ -1,0 +1,67 @@
+{
+  "texture": "threshold-run.png",
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "origin": {
+    "x": 0.5,
+    "y": 0.75390625
+  },
+  "animations": [
+    {
+      "key": "threshold-run-S",
+      "start": 0,
+      "end": 7,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-SE",
+      "start": 8,
+      "end": 15,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-E",
+      "start": 16,
+      "end": 23,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-NE",
+      "start": 24,
+      "end": 31,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-N",
+      "start": 32,
+      "end": 39,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-NW",
+      "start": 40,
+      "end": 47,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-W",
+      "start": 48,
+      "end": 55,
+      "frameRate": 14,
+      "repeat": -1
+    },
+    {
+      "key": "threshold-run-SW",
+      "start": 56,
+      "end": 63,
+      "frameRate": 14,
+      "repeat": -1
+    }
+  ]
+}

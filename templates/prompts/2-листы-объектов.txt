@@ -1,0 +1,44 @@
+ЗАЧЕМ ЭТО
+Плоская графика: дома, деревья, камни, предметы и значки. На одной картинке сразу шесть объектов,
+я разрежу лист сам. Так нужно намного меньше генераций, чем по одной вещи на картинку.
+
+КАК ДЕЛАТЬ
+1. В ChatGPT вставь текст ниже (всё, что под чертой) одним сообщением и отправь.
+2. Придёт <N> картинок. Если ChatGPT остановился раньше, напиши ему: continue
+3. Сохрани все картинки в папку «Картинки» как есть.
+
+КАК ПОНЯТЬ, ЧТО КАРТИНКА ГОДНАЯ
+- на листе ровно шесть объектов сеткой 3 на 2, в том порядке, как перечислено;
+- объекты не касаются друг друга, под ними нет куска земли и тени;
+- фон прозрачный или ровный серый, без надписей.
+
+------------------------------------------------------------------------
+
+CREATE <N> SEPARATE IMAGES, one image per item below, strictly in numbered order. Do not combine items. Generate as many as you can in this reply, then stop. When I write "continue", go on from the next number.
+
+WHAT THIS IS: world objects and interface art for a <genre, camera> that runs in a browser. Every image is a SHEET: several separate objects on one image, which will be cut apart later.
+
+STYLE RULES (apply to every image):
+- <The same art style and mood as in the character sheets, word for word>.
+- Chunky readable shapes: every silhouette must read instantly even when the object is tiny on screen.
+- SAME CAMERA for all objects: <three-quarter front view from above, about 35 degrees / strict side view>. Only if an item names its own view, follow that view.
+- SAME LIGHT for all images: <the same light as in the character sheets>.
+- Background: REAL TRANSPARENT PNG, fully clear around every object. No white haze, no painted checkerboard. If transparency is impossible: perfectly flat even gray #808080.
+- No floor, no patch of ground or grass under the objects, no cast shadows. Each object ends cleanly at its own base.
+- No text, no letters, no numbers, no labels, no logos anywhere. Signs, banners and book covers stay blank or carry only a simple picture emblem.
+
+SHEET LAYOUT:
+- Landscape 3:2 image with exactly 6 objects in a grid of 3 columns x 2 rows, in the order listed: (a) (b) (c) in the top row, (d) (e) (f) in the bottom row.
+- Huge empty gaps between the objects. Objects never touch or overlap each other. Nothing is cropped by the image edge.
+- No frames, no grid lines, no captions.
+
+ITEMS:
+
+1. <PLACE OR GROUP NAME>. Palette: <3 colors with HEX>.
+(a) <object>; (b) <object>; (c) <object>; (d) <object>; (e) <object>; (f) <object>.
+
+2. <...>
+
+<Optional> N-1. ICON SHEET: square 1:1 image, 16 ability icons in a grid of 4 x 4, each icon a simple bold symbol on a round badge, same style, in this order: <...>.
+
+<Optional> N. TITLE ILLUSTRATION (not transparent, landscape 16:9): <the hero and the world in one inviting picture, empty calm area in the upper third for the game title>. No text.

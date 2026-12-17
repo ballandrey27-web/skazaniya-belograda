@@ -1,0 +1,161 @@
+{
+  "id": "s02",
+  "act": 1,
+  "title": "Амбар мой",
+  "location": "ambarny",
+  "timeOfDay": "day",
+  "durationMin": 45,
+  "size": "M",
+  "systems": ["M1", "M2", "M3", "M7"],
+  "layout": {
+    "room": "ambarny",
+    "spawn": { "x": 180, "y": 780 },
+    "camera": { "zoom": 1.45 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M2",
+      "text": "Три цепочки следов по муке: к мешкам, наверх к снопам, в тёплое гнездо."
+    },
+    {
+      "id": "b02",
+      "system": "M1",
+      "text": "Верхний ярус: снопы качаются в такт скрипу, между ними видна тень."
+    },
+    {
+      "id": "b03",
+      "system": "M3",
+      "text": "В гнезде крошечная лапа придерживает орешек, чтобы не выдать малышей."
+    },
+    {
+      "id": "b04",
+      "system": "M7",
+      "text": "Три решения: охотиться, выгнать или занять амбар. У каждого своя цена."
+    },
+    {
+      "id": "b05",
+      "system": "M2",
+      "text": "Под всеми тропами — вычищенная щель, из неё пахнет варёной грушей."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s02_mice",
+      "options": [
+        { "value": "hunted", "label": "охотиться" },
+        { "value": "evicted", "label": "выгнать" },
+        { "value": "occupied", "label": "занять амбар" }
+      ]
+    }
+  ],
+  "flags": {
+    "s02_mice": "unset",
+    "s02_gap": false,
+    "s02_clean": false,
+    "s02_linen": false,
+    "s02_upper": false,
+    "s02_trail": false
+  },
+  "echo": ["08", "11", "34", "38"],
+  "assets": [
+    "ambarny",
+    "meshki",
+    "snopy",
+    "lari",
+    "myshinoe-gnezdo",
+    "krupinka",
+    "muka"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Амбар мой", "sub": "день · амбар" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Стой тут. Чтобы больше не шуршало." },
+      { "do": "line", "who": "", "think": true, "text": "За засовом — полоска света. В темноте дружно перестают жевать." },
+      { "do": "objective", "text": "Чтобы больше не шуршало" },
+      { "do": "toast", "text": "Три цепочки следов в муке" },
+      { "do": "point", "enable": ["trail"] }
+    ],
+    "interactions": {
+      "trail": {
+        "once": true,
+        "label": "следы в муке",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Три свежие цепочки. Одна — к мешкам, вторая — наверх, третья — в тёплое гнездо." },
+          { "do": "set", "flags": { "s02_trail": true } },
+          { "do": "objective", "text": "Найти гнездо" },
+          { "do": "point", "enable": ["sheaves", "nest"], "disable": ["trail"] }
+        ]
+      },
+      "sheaves": {
+        "once": true,
+        "label": "качающиеся снопы",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Снопы качаются в такт скрипу. Между ними мелькает тень — и пропадает." },
+          { "do": "set", "flags": { "s02_upper": true } }
+        ]
+      },
+      "nest": {
+        "label": "тёплое гнездо",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "В гнезде тепло. Крошечная лапа придерживает качающийся орешек, чтобы не выдать малышей." },
+          { "do": "line", "who": "", "think": true, "text": "Взрослые рядом. Ни одной говорящей мыши — только шорох." },
+          {
+            "do": "choice",
+            "id": "s02_mice",
+            "prompt": "Амбар ждёт решения. Как поступить?",
+            "options": [
+              {
+                "value": "hunted",
+                "label": "Охотиться",
+                "point": "choice_hunt",
+                "steps": [
+                  { "do": "set", "flags": { "s02_mice": "hunted", "s02_clean": true } },
+                  { "do": "cinematic", "name": "barn_hunt" },
+                  { "do": "line", "who": "", "think": true, "text": "Три взрослые мыши за разными приёмами. Кладу их у двери. Амбар остаётся чистым." },
+                  { "do": "line", "who": "", "think": true, "text": "Крупинка была за стеной. Позже она назовёт имена троих — и не пойдёт со мной." }
+                ]
+              },
+              {
+                "value": "evicted",
+                "label": "Выгнать",
+                "point": "choice_evict",
+                "steps": [
+                  { "do": "set", "flags": { "s02_mice": "evicted", "s02_linen": true } },
+                  { "do": "cinematic", "name": "barn_evict" },
+                  { "do": "line", "who": "", "think": true, "text": "Хлопок крышкой, лаз к бане открыт, возвратные тропы перекрыты. Мыши уходят по одной." },
+                  { "do": "line", "who": "", "think": true, "text": "В бане останутся изъеденные льняные простыни. Банщица вычтет их из платы прачке." }
+                ]
+              },
+              {
+                "value": "occupied",
+                "label": "Занять амбар",
+                "point": "choice_occupy",
+                "steps": [
+                  { "do": "set", "flags": { "s02_mice": "occupied" } },
+                  { "do": "cinematic", "name": "barn_occupy" },
+                  { "do": "line", "who": "", "think": true, "text": "Войлок между зерном и норой. Мыши уходят на чердак за шелухой." },
+                  { "do": "line", "who": "", "think": true, "text": "Утром мешки целы, но в заслуги кота не поверят." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "", "think": true, "text": "Под всеми тремя тропами — вычищенная до блеска щель. Из неё пахнет варёной грушей." },
+          { "do": "line", "who": "", "think": true, "text": "В Крапивцах груши в этом году не уродились." },
+          { "do": "set", "flags": { "s02_gap": true } },
+          { "do": "objective", "text": "Дом" },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s03" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+ЗАЧЕМ ЭТО
+Сервису, который делает из картинки 3D-модель, нужен персонаж лицом к камере, в спокойной позе,
+руки разведены в стороны. По такой картинке модель получается целой, а я потом смогу поставить
+ей скелет: если руки прижаты к телу, они «прирастут» к бокам.
+
+КАК ДЕЛАТЬ (один персонаж — одна картинка)
+1. В ChatGPT: новое сообщение. Если у персонажа уже есть картинка или лист поз — прикрепи её.
+2. Вставь текст ниже (всё, что под чертой) и отправь.
+3. Сохрани картинку в папку «Картинки» → «Для 3D» под именем персонажа: «<Имя>».
+4. Загрузи её на сайт Image-to-3D (настройки я написал в чате), скачай файл GLB
+   в папку «Модели» под тем же именем: «<Имя>.glb».
+
+КАК ПОНЯТЬ, ЧТО КАРТИНКА ГОДНАЯ
+- персонаж один, стоит лицом к тебе, виден целиком, от макушки до пяток;
+- руки разведены в стороны и вниз, между руками и телом видна пустота, ноги не слиплись;
+- оружие в руке отведено в сторону и не закрывает тело и ноги;
+- фон чисто белый, без пола, тени и надписей.
+Если что-то не так (стоит боком, руки прижаты, оружие поперёк тела, несколько поз), напиши
+ChatGPT, что именно поправить, или сгенерируй ещё раз. На сайт 3D неси только годную картинку:
+генераций там мало.
+
+------------------------------------------------------------------------
+
+CREATE 1 IMAGE.
+
+This picture will be the input for an image-to-3D model generator, so the pose and the clean background matter more than anything else.
+
+<ВАРИАНТ А, если прикреплена картинка персонажа>
+CHARACTER: the attached image shows the character. Draw THE SAME CHARACTER one single time, in a new neutral pose. Keep the design exactly: same face, same body proportions, same skin and hair, same clothes, colors and small details. Do not redesign anything and do not add anything new.
+
+<ВАРИАНТ Б, если картинки нет>
+CHARACTER: <who it is, for which kind of game>. <Body and proportions, face, skin and hair colors with HEX, clothes, details that make the character recognizable>.
+
+POSE (most important):
+- Full body, strict FRONT VIEW. The character stands perfectly straight, facing the camera, head straight, looking at the camera.
+- A-POSE: both arms straight, held away from the body, pointing down and outward at about 45 degrees. There must be a clear, wide empty gap between each arm and the torso, and between each hand and the hips. Hands do not touch the body.
+- Legs straight, feet shoulder-width apart with a clear gap between the legs, feet flat, toes pointing forward. If the character wears a long robe or dress, it hangs straight down.
+- Calm neutral face, mouth closed.
+- Cape, cloak and long hair hang straight down behind the body.
+
+WEAPON:
+- <The character holds <weapon> in the <right/left> hand>, keeping that arm in the A-pose. The weapon points outward and upward, away from the body. No part of the weapon overlaps or touches the torso, the head or the legs.
+- <If there is a shield or a second item: it is in the other hand, also held out to the side and not overlapping the body.>
+- <If there is no weapon: the hands are empty loose fists.>
+- Nothing lies on the ground.
+
+LIGHTING: soft, even, neutral studio light from the front. No dramatic shadows, no rim light, no glow, no colored light, no cast shadow on the floor.
+
+BACKGROUND: plain flat pure white (#FFFFFF) and nothing else. No floor, no ground line, no gradient, no text, no labels, no frame.
+
+NOT a sprite sheet: exactly one character, one pose, one view. No extra views, no second figure.
+
+STYLE: <the art style of the game: e.g. stylized 3D game character render with a hand-painted look, clean readable shapes, saturated colors>.
+
+FORMAT: landscape 3:2 (1536x1024). The whole character with the weapon — top of the head, both hands, both feet, the full weapon — fits inside the frame with an empty margin on every side. Character centered.

@@ -1,0 +1,175 @@
+{
+  "cell": 128,
+  "sourceCell": 256,
+  "cols": 8,
+  "rows": 8,
+  "directions": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "framesPerDir": 8,
+  "forms": {
+    "cat": {
+      "label": "cat",
+      "origin": {
+        "x": 0.5,
+        "y": 0.75390625
+      },
+      "anims": {
+        "idle": {
+          "file": "chars/cat/idle.png",
+          "frames": 64,
+          "fps": 4
+        },
+        "walk": {
+          "file": "chars/cat/walk.png",
+          "frames": 64,
+          "fps": 10
+        },
+        "run": {
+          "file": "chars/cat/run.png",
+          "frames": 64,
+          "fps": 14
+        },
+        "jump": {
+          "file": "chars/cat/jump.png",
+          "frames": 64,
+          "fps": 9
+        },
+        "swipe": {
+          "file": "chars/cat/swipe.png",
+          "frames": 64,
+          "fps": 11
+        },
+        "sneak": {
+          "file": "chars/cat/sneak.png",
+          "frames": 64,
+          "fps": 7
+        }
+      }
+    },
+    "ember": {
+      "label": "ember",
+      "origin": {
+        "x": 0.5,
+        "y": 0.75390625
+      },
+      "anims": {
+        "idle": {
+          "file": "chars/ember/idle.png",
+          "frames": 64,
+          "fps": 4
+        },
+        "walk": {
+          "file": "chars/ember/walk.png",
+          "frames": 64,
+          "fps": 10
+        },
+        "run": {
+          "file": "chars/ember/run.png",
+          "frames": 64,
+          "fps": 14
+        },
+        "jump": {
+          "file": "chars/ember/jump.png",
+          "frames": 64,
+          "fps": 9
+        },
+        "swipe": {
+          "file": "chars/ember/swipe.png",
+          "frames": 64,
+          "fps": 11
+        },
+        "sneak": {
+          "file": "chars/ember/sneak.png",
+          "frames": 64,
+          "fps": 7
+        }
+      }
+    },
+    "traveller": {
+      "label": "traveller",
+      "origin": {
+        "x": 0.5,
+        "y": 0.75390625
+      },
+      "anims": {
+        "idle": {
+          "file": "chars/traveller/idle.png",
+          "frames": 64,
+          "fps": 4
+        },
+        "walk": {
+          "file": "chars/traveller/walk.png",
+          "frames": 64,
+          "fps": 10
+        },
+        "run": {
+          "file": "chars/traveller/run.png",
+          "frames": 64,
+          "fps": 14
+        },
+        "jump": {
+          "file": "chars/traveller/jump.png",
+          "frames": 64,
+          "fps": 9
+        },
+        "swipe": {
+          "file": "chars/traveller/swipe.png",
+          "frames": 64,
+          "fps": 11
+        },
+        "sneak": {
+          "file": "chars/traveller/sneak.png",
+          "frames": 64,
+          "fps": 7
+        }
+      }
+    },
+    "threshold": {
+      "label": "threshold",
+      "origin": {
+        "x": 0.5,
+        "y": 0.75390625
+      },
+      "anims": {
+        "idle": {
+          "file": "chars/threshold/idle.png",
+          "frames": 64,
+          "fps": 4
+        },
+        "walk": {
+          "file": "chars/threshold/walk.png",
+          "frames": 64,
+          "fps": 10
+        },
+        "run": {
+          "file": "chars/threshold/run.png",
+          "frames": 64,
+          "fps": 14
+        },
+        "jump": {
+          "file": "chars/threshold/jump.png",
+          "frames": 64,
+          "fps": 9
+        },
+        "swipe": {
+          "file": "chars/threshold/swipe.png",
+          "frames": 64,
+          "fps": 11
+        },
+        "sneak": {
+          "file": "chars/threshold/sneak.png",
+          "frames": 64,
+          "fps": 7
+        }
+      }
+    }
+  }
+}

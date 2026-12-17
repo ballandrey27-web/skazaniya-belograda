@@ -1,0 +1,171 @@
+{
+  "id": "s07",
+  "act": 1,
+  "title": "Кто съел пятницу",
+  "location": "izba-vecher",
+  "timeOfDay": "evening",
+  "durationMin": 45,
+  "size": "S",
+  "systems": ["M2", "M3"],
+  "layout": {
+    "room": "izba-vecher",
+    "spawn": { "x": 1180, "y": 790 },
+    "camera": { "zoom": 1.5 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M3",
+      "text": "Пирожок на столе, три засады: за печкой, под лавкой, за сундуком."
+    },
+    {
+      "id": "b02",
+      "system": "M3",
+      "text": "Сорока ждёт, пока кот отвернётся, и уносит пирожок — но роняет медную пуговицу."
+    },
+    {
+      "id": "b03",
+      "system": "M2",
+      "text": "Нитка тянется от пуговицы к валенку, от валенка — к щели в полу."
+    },
+    {
+      "id": "b04",
+      "system": "M2",
+      "text": "Пуговица пахнет приказчиком, мукой и сорокой. Соблазн съесть улику сильнее голода."
+    },
+    {
+      "id": "b05",
+      "system": "M3",
+      "text": "Унести пуговицу или зарыть в муке — от этого зависит, кого Суседко обвинит ночью."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s07_button",
+      "options": [
+        { "value": "taken", "label": "унести пуговицу" },
+        { "value": "buried", "label": "зарыть в муке" }
+      ]
+    }
+  ],
+  "flags": {
+    "s07_button": "unset",
+    "s07_pie_stolen": false,
+    "s07_eye": false
+  },
+  "echo": ["09", "33"],
+  "assets": [
+    "izba-vecher",
+    "pirozhok",
+    "soroka",
+    "valenki",
+    "pugovitsa",
+    "glaz",
+    "muka"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Кто съел пятницу", "sub": "вечер · изба" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Пирожок на столе. Тот, кто его тронет, будет весь вечер объяснять, куда делась пятница." },
+      { "do": "line", "who": "", "think": true, "text": "Пирожок пахнет так, что пятница уже не важна." },
+      { "do": "line", "who": "", "think": true, "text": "На полке сидит сорока. Она тоже смотрит на стол." },
+      { "do": "objective", "text": "Засада" },
+      { "do": "toast", "text": "Три засады" },
+      { "do": "point", "enable": ["hide_oven"] }
+    ],
+    "interactions": {
+      "hide_oven": {
+        "once": true,
+        "label": "за печкой",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "За печкой тепло и пахнет сажей. Отсюда видно весь стол." },
+          { "do": "cinematic", "name": "ambush_oven" },
+          { "do": "line", "who": "", "think": true, "text": "Сорока переступает лапами, но к пирожку не летит. Ждёт, пока я отвернусь." },
+          { "do": "objective", "text": "Вторая засада" },
+          { "do": "point", "enable": ["hide_bench"], "disable": ["hide_oven"] }
+        ]
+      },
+      "hide_bench": {
+        "once": true,
+        "label": "под лавкой",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Под лавкой темно. Нитка от валенка щекочет нос." },
+          { "do": "cinematic", "name": "ambush_bench" },
+          { "do": "line", "who": "", "think": true, "text": "Сорока перелетает ближе. Теперь она на краю стола." },
+          { "do": "objective", "text": "Третья засада" },
+          { "do": "point", "enable": ["hide_chest"], "disable": ["hide_bench"] }
+        ]
+      },
+      "hide_chest": {
+        "once": true,
+        "label": "за сундуком",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "За сундуком пыльно и тесно. Зато сорока меня не видит." },
+          { "do": "cinematic", "name": "ambush_chest" },
+          { "do": "line", "who": "", "think": true, "text": "Сорока хватает пирожок и уходит вверх. На полу остаётся медная пуговица." },
+          { "do": "set", "flags": { "s07_pie_stolen": true } },
+          { "do": "line", "who": "", "think": true, "text": "Пуговица катится к валенку. Нитка натягивается и ведёт к щели в полу." },
+          { "do": "objective", "text": "Пуговица" },
+          { "do": "point", "enable": ["button", "eye"], "disable": ["hide_chest"] }
+        ]
+      },
+      "button": {
+        "label": "медная пуговица",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Медная пуговица. Пахнет приказчиком, мукой и немного — сорокой." },
+          { "do": "line", "who": "", "think": true, "text": "Если унести — решат, что я вор. Если зарыть в муке — решат, что вор, но хитрый." },
+          {
+            "do": "choice",
+            "id": "s07_button",
+            "prompt": "Пуговица в лапе. Куда её?",
+            "options": [
+              {
+                "value": "taken",
+                "label": "Унести пуговицу",
+                "point": "choice_take",
+                "steps": [
+                  { "do": "set", "flags": { "s07_button": "taken" } },
+                  { "do": "cinematic", "name": "button_take" },
+                  { "do": "line", "who": "", "think": true, "text": "Пуговица уходит в шерсть. Тяжёлая. Теперь её не найдут — но и я её не забуду." }
+                ]
+              },
+              {
+                "value": "buried",
+                "label": "Зарыть в муке",
+                "point": "choice_bury",
+                "steps": [
+                  { "do": "set", "flags": { "s07_button": "buried" } },
+                  { "do": "cinematic", "name": "button_bury" },
+                  { "do": "line", "who": "", "think": true, "text": "Пуговица тонет в муке. Мука пахнет чужим. Завтра её найдут там, где я скажу." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Фрося", "text": "Кот? Ты чего сидишь в муке? Агафья сейчас всё поймёт." },
+          { "do": "line", "who": "Агафья", "text": "Пуговица? Приказчик искал её весь день. Ну-ка, кто у нас тут следопыт." },
+          { "do": "objective", "text": "Ночь" },
+          { "do": "point", "disable": ["button", "eye"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s08" }
+        ]
+      },
+      "eye": {
+        "label": "глаз в полу",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "В щели между половицами — глаз. Он смотрит на пуговицу, а не на меня." },
+          { "do": "cinematic", "name": "eye_open" },
+          { "do": "set", "flags": { "s07_eye": true } },
+          { "do": "line", "who": "", "think": true, "text": "Глаз моргает и исчезает. Под полом кто-то тихо считает до трёх." }
+        ]
+      }
+    }
+  }
+}

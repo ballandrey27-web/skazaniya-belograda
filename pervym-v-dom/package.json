@@ -1,0 +1,24 @@
+{
+  "name": "pervym-v-dom",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Первым в дом — нарративное приключение от кота",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5174 --strictPort",
+    "validate": "node tools/validate_content.mjs",
+    "test": "vitest run",
+    "shot": "node tools/shot_slice.mjs",
+    "shot:room": "node tools/shot_room.mjs",
+    "shot:gallery": "node tools/shot_gallery.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+ЗАЧЕМ ЭТО
+Земля, раскрашенная кодом, выглядит плоско. Нужны нарисованные «плитки»: игра укладывает их
+под ноги, как обои, и смешивает между собой (трава, дорога, камень и так далее).
+
+КАК ДЕЛАТЬ
+1. В ChatGPT вставь текст ниже (всё, что под чертой) и отправь. Прикреплять ничего не надо.
+2. Придёт <N> картинок. Сохрани их в папку «Картинки» как есть.
+3. На сайт 3D эти картинки НЕ НАДО — они нужны как есть.
+
+КАК ПОНЯТЬ, ЧТО КАРТИНКА ГОДНАЯ
+- вид строго сверху, как на пол: никакого горизонта, перспективы и неба;
+- вся картинка равномерно заполнена: нет одного большого предмета в центре, рамки, тёмных углов и надписей;
+- нет теней «от солнца сбоку» и ярких бликов.
+
+------------------------------------------------------------------------
+
+CREATE <N> SEPARATE IMAGES.
+
+Each image is a SEAMLESS TILEABLE GROUND TEXTURE for a <2D / 3D> <genre> game, in <the art style of the game: e.g. a hand-painted stylized look: bold readable brush strokes, saturated colors, soft painted shading>.
+
+RULES FOR EVERY IMAGE:
+- Strict TOP-DOWN view, looking straight down at the ground. No horizon, no perspective, no sky.
+- The whole square is filled evenly with the surface. Detail density is the same everywhere: no single big object in the middle, no focal point, no vignette, no frame, no border, no text.
+- Seamless: the left edge continues into the right edge and the top edge into the bottom edge without visible seams.
+- Flat, even, diffuse lighting from above. No strong directional shadows, no bright highlights, no glow halos.
+- Small scale details only (a pebble, a blade of grass, a tiny flower), nothing larger than about 1/12 of the image width.
+- Square 1:1, 1024x1024.
+
+THE TEXTURES:
+1. <NAME> — <surface, colors, small details scattered evenly>.
+2. <...>

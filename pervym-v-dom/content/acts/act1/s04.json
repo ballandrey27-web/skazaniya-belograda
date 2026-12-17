@@ -1,0 +1,157 @@
+{
+  "id": "s04",
+  "act": 1,
+  "title": "Работа для двоих",
+  "location": "dvor",
+  "timeOfDay": "day",
+  "durationMin": 30,
+  "size": "M",
+  "systems": ["M6", "M8"],
+  "layout": {
+    "room": "dvor",
+    "spawn": { "x": 280, "y": 780 },
+    "camera": { "zoom": 1.45 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M6",
+      "text": "Клубок под лавкой, нитка через двор, приказчик держит второй конец вместо ремня."
+    },
+    {
+      "id": "b02",
+      "system": "M8",
+      "text": "Ритм «раз — стой, два — иди, три — догоняй» задаёт темп трём раундам."
+    },
+    {
+      "id": "b03",
+      "system": "M6",
+      "text": "Клубок катится под лавку, через двор и вверх по наклонному навесу."
+    },
+    {
+      "id": "b04",
+      "system": "M8",
+      "text": "На навесе лежит карта. Потянуть нитку — приказчик теряет штаны, отпустить — карта уходит по крышам."
+    },
+    {
+      "id": "b05",
+      "system": "M6",
+      "text": "Фрося забирает карту или провожает её взглядом: у улицы и крыш разные хозяева."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s04_map",
+      "options": [
+        { "value": "street", "label": "потянуть нитку" },
+        { "value": "roofs", "label": "отпустить нитку" }
+      ]
+    }
+  ],
+  "flags": {
+    "s04_map": "unset",
+    "s04_thread": false
+  },
+  "echo": ["10", "20", "35"],
+  "assets": [
+    "dvor",
+    "klubok",
+    "prikazchik",
+    "karta",
+    "naves",
+    "frosya",
+    "kurica"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Работа для двоих", "sub": "день · двор" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "Агафья", "text": "Клубок не тронь. Приказчик им штаны подвязывает. Хочешь сливок — принеси." },
+      { "do": "line", "who": "", "think": true, "text": "Клубок лежит под лавкой. От него через весь двор тянется нитка — к штанам приказчика." },
+      { "do": "line", "who": "", "think": true, "text": "Шерсть пахнет Фросей, пылью и немного — мышью." },
+      { "do": "objective", "text": "Клубок" },
+      { "do": "toast", "text": "Три раунда: лавка, двор, навес" },
+      { "do": "point", "enable": ["yarn"] }
+    ],
+    "interactions": {
+      "yarn": {
+        "once": true,
+        "label": "клубок под лавкой",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Раз — стой. Лапа на нитке. Клубок дёргается и закатывается глубже." },
+          { "do": "cinematic", "name": "yarn_bench" },
+          { "do": "objective", "text": "Догнать" },
+          { "do": "point", "enable": ["yard"], "disable": ["yarn"] }
+        ]
+      },
+      "yard": {
+        "once": true,
+        "label": "клубок во дворе",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Два — иди. Клубок катится между курами, и нитка тянется за ним, как хвост." },
+          { "do": "cinematic", "name": "yarn_yard" },
+          { "do": "objective", "text": "Навес" },
+          { "do": "point", "enable": ["canopy"], "disable": ["yard"] }
+        ]
+      },
+      "canopy": {
+        "once": true,
+        "label": "наклонный навес",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Три — догоняй. Когти скрипят по тёсу, клубок уходит вверх." },
+          { "do": "cinematic", "name": "yarn_canopy" },
+          { "do": "line", "who": "", "think": true, "text": "На навесе — карта, прижатая камнем. Приказчик внизу делает вид, что не замечает." },
+          { "do": "objective", "text": "Карта" },
+          { "do": "point", "enable": ["map"], "disable": ["canopy"] }
+        ]
+      },
+      "map": {
+        "label": "карта на навесе",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Карта. Две дороги: улица и крыши. Нитка всё ещё в лапах." },
+          {
+            "do": "choice",
+            "id": "s04_map",
+            "prompt": "Карта под лапой. Что с ниткой?",
+            "options": [
+              {
+                "value": "street",
+                "label": "Потянуть нитку",
+                "point": "choice_pull",
+                "steps": [
+                  { "do": "set", "flags": { "s04_map": "street", "s04_thread": true } },
+                  { "do": "cinematic", "name": "map_pull" },
+                  { "do": "line", "who": "", "think": true, "text": "Нитка натягивается. Штаны приказчика остаются внизу, а карта уезжает к Фросе." }
+                ]
+              },
+              {
+                "value": "roofs",
+                "label": "Отпустить нитку",
+                "point": "choice_release",
+                "steps": [
+                  { "do": "set", "flags": { "s04_map": "roofs", "s04_thread": false } },
+                  { "do": "cinematic", "name": "map_release" },
+                  { "do": "line", "who": "", "think": true, "text": "Нитка выскальзывает. Карта летит через двор и пропадает между крышами." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Фрося", "text": "Кот! Ты что натворил? Теперь приказчик без карты, а карта — без приказчика." },
+          { "do": "line", "who": "Приказчик", "text": "Штаны... карта... Ловите этого кота, пока он не унёс амбар." },
+          { "do": "line", "who": "", "think": true, "text": "Мне достаётся блюдце сливок. И весь двор — в придачу." },
+          { "do": "objective", "text": "Пристань" },
+          { "do": "point", "disable": ["map"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s05" }
+        ]
+      }
+    }
+  }
+}

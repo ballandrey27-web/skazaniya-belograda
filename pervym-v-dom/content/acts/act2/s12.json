@@ -1,0 +1,215 @@
+{
+  "id": "s12",
+  "act": 2,
+  "title": "Мост на четырёх ногах",
+  "location": "most",
+  "timeOfDay": "evening",
+  "durationMin": 120,
+  "size": "XL",
+  "systems": ["M1", "M4", "M9"],
+  "layout": {
+    "room": "most",
+    "spawn": { "x": 180, "y": 860 },
+    "camera": { "zoom": 1.25 }
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "system": "M1",
+      "text": "Три пути через Сивку: по ряске, на мельничном колесе или на спине Барина."
+    },
+    {
+      "id": "b02",
+      "system": "M4",
+      "text": "Мост держится на четырёх лошадях; водяной Прохор говорит, что пятая не пришла."
+    },
+    {
+      "id": "b03",
+      "system": "M9",
+      "text": "Голоса с двух берегов: люди зовут лошадей, лошади отвечают людям."
+    },
+    {
+      "id": "b04",
+      "system": "M4",
+      "text": "Колокольчик решает, кто уйдёт: три лошади, все четыре или только две."
+    },
+    {
+      "id": "b05",
+      "system": "M1",
+      "text": "Трещина в мосту замирает под усом: холодное дыхание держит дерево до утра."
+    }
+  ],
+  "branches": [
+    {
+      "flag": "s12_road",
+      "options": [
+        { "value": "duckweed", "label": "по ряске" },
+        { "value": "wheel", "label": "на колесе" },
+        { "value": "barin", "label": "на Барине" }
+      ]
+    },
+    {
+      "flag": "s12_horses",
+      "options": [
+        { "value": "three", "label": "позвонить — уходят три" },
+        { "value": "none", "label": "унести колокольчик — мост навсегда" },
+        { "value": "two", "label": "провести людей — уходят две" }
+      ]
+    }
+  ],
+  "flags": {
+    "s12_road": "unset",
+    "s12_horses": "unset",
+    "s12_bridge": "unset",
+    "s12_bell": false
+  },
+  "echo": ["30", "35", "26"],
+  "assets": [
+    "most",
+    "reka",
+    "chetyre-loshadi",
+    "kolokolchik",
+    "prokhor",
+    "melnichnoe-koleso",
+    "ryaska",
+    "barin"
+  ],
+  "tasks": {
+    "D": true,
+    "B": true,
+    "C": true,
+    "P": false,
+    "Q": false
+  },
+  "flow": {
+    "intro": [
+      { "do": "title", "text": "Мост на четырёх ногах", "sub": "вечер · Сивка, мост" },
+      { "do": "wait", "ms": 500 },
+      { "do": "line", "who": "", "think": true, "text": "Сивка пахнет тиной и мокрым деревом. На том берегу зовут лошадей, на этом — людей." },
+      { "do": "line", "who": "Крупинка", "text": "Мост держится на четырёх. Если одна уйдёт — держится на трёх. Если уйдут все — не держится." },
+      { "do": "objective", "text": "Берег" },
+      { "do": "toast", "text": "Ряска, колесо, Барин" },
+      {
+        "do": "choice",
+        "id": "s12_road",
+        "prompt": "Как перебраться к мосту?",
+        "options": [
+          {
+            "value": "duckweed",
+            "label": "По ряске",
+            "point": "route_duckweed",
+            "steps": [
+              { "do": "set", "flags": { "s12_road": "duckweed" } },
+              { "do": "cinematic", "name": "duckweed_cross" },
+              { "do": "line", "who": "", "think": true, "text": "Ряска держит, пока не думаешь о ней. На середине реки думать получается плохо." }
+            ]
+          },
+          {
+            "value": "wheel",
+            "label": "На колесе",
+            "point": "route_wheel",
+            "steps": [
+              { "do": "set", "flags": { "s12_road": "wheel" } },
+              { "do": "cinematic", "name": "wheel_ride" },
+              { "do": "line", "who": "", "think": true, "text": "Колесо уносит вверх, и на миг видно весь мост: четыре спины, четыре тени." }
+            ]
+          },
+          {
+            "value": "barin",
+            "label": "На Барине",
+            "point": "route_barin",
+            "steps": [
+              { "do": "set", "flags": { "s12_road": "barin" } },
+              { "do": "cinematic", "name": "barin_ride" },
+              { "do": "line", "who": "Барин", "text": "Гав. (То есть: держись за шерсть. И не говори Агафье.)" }
+            ]
+          }
+        ]
+      },
+      { "do": "line", "who": "", "think": true, "text": "У моста вода крутится воронкой. Из воронки поднимается водяной." },
+      { "do": "objective", "text": "Прохор" },
+      { "do": "point", "enable": ["prokhor"] }
+    ],
+    "interactions": {
+      "prokhor": {
+        "once": true,
+        "label": "водяной Прохор",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Прохор смотрит на мост, а не на меня. У него в бороде плавает ряска." },
+          { "do": "cinematic", "name": "prokhor_talk" },
+          { "do": "line", "who": "Прохор", "text": "Четыре держат. Пятая не пришла. Люди зовут своих, лошади — своих. Ты, кот, посередине." },
+          { "do": "line", "who": "", "think": true, "text": "На мосту скрипит доска. Лошади поворачивают головы — все четыре сразу." },
+          { "do": "objective", "text": "Мост" },
+          { "do": "point", "enable": ["bridge"], "disable": ["prokhor"] }
+        ]
+      },
+      "bridge": {
+        "once": true,
+        "label": "мост из четырёх лошадей",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Мост живой. Доски дышат, а под ними — четыре спины, покрытые шерстью." },
+          { "do": "cinematic", "name": "bridge_creak" },
+          { "do": "line", "who": "Лошадь Соль", "text": "Кот. Нас четверо. Люди зовут троих. Если позвонишь — уйдут трое. Если унесёшь колокольчик — не уйдёт никто, но мост замрёт." },
+          { "do": "line", "who": "", "think": true, "text": "На столбе висит колокольчик. Он не звенит, но тянется к лапе." },
+          { "do": "objective", "text": "Колокольчик" },
+          { "do": "point", "enable": ["bell"], "disable": ["bridge"] }
+        ]
+      },
+      "bell": {
+        "once": true,
+        "label": "колокольчик",
+        "steps": [
+          { "do": "line", "who": "", "think": true, "text": "Колокольчик холодный. Внутри — не язык, а маленькая подкова." },
+          { "do": "cinematic", "name": "bell_reach" },
+          { "do": "line", "who": "", "think": true, "text": "С одного берега зовут люди. С другого — лошади. Колокольчик ждёт, кого услышат первым." },
+          {
+            "do": "choice",
+            "id": "s12_horses",
+            "prompt": "Колокольчик в лапе. Что сделать?",
+            "options": [
+              {
+                "value": "three",
+                "label": "Позвонить",
+                "point": "choice_ring",
+                "steps": [
+                  { "do": "set", "flags": { "s12_horses": "three", "s12_bridge": "remains", "s12_bell": false } },
+                  { "do": "cinematic", "name": "ring_bell" },
+                  { "do": "line", "who": "", "think": true, "text": "Звон уходит по воде. Три лошади уходят к людям. Соль остаётся — четвёртая нога моста." }
+                ]
+              },
+              {
+                "value": "none",
+                "label": "Унести колокольчик",
+                "point": "choice_take",
+                "steps": [
+                  { "do": "set", "flags": { "s12_horses": "none", "s12_bridge": "taken", "s12_bell": true } },
+                  { "do": "cinematic", "name": "take_bell" },
+                  { "do": "line", "who": "", "think": true, "text": "Колокольчик уходит в шерсть. Мост замирает на четырёх — навсегда. Лошади остаются, но больше не отвечают." }
+                ]
+              },
+              {
+                "value": "two",
+                "label": "Провести людей с кольями",
+                "point": "choice_lead",
+                "steps": [
+                  { "do": "set", "flags": { "s12_horses": "two", "s12_bridge": "led", "s12_bell": false } },
+                  { "do": "cinematic", "name": "lead_people" },
+                  { "do": "line", "who": "", "think": true, "text": "Люди идут по мосту с кольями. Две лошади уходят. Остаются две — и мост держится на честном слове." }
+                ]
+              }
+            ]
+          },
+          { "do": "line", "who": "Прохор", "text": "Слышишь? Трещина. Она уже была. Ты её только разбудил." },
+          { "do": "objective", "text": "Трещина" },
+          { "do": "cinematic", "name": "crack_freeze" },
+          { "do": "line", "who": "", "think": true, "text": "Я касаюсь трещины усом. Холод идёт от усов к дереву. Мост замирает до утра." },
+          { "do": "line", "who": "Соль", "text": "Спасибо, кот. Утром решим, кто из нас уйдёт. А пока — спи." },
+          { "do": "objective", "text": "Сны" },
+          { "do": "point", "disable": ["bell"] },
+          { "do": "wait", "ms": 900 },
+          { "do": "next", "scene": "s13" }
+        ]
+      }
+    }
+  }
+}
